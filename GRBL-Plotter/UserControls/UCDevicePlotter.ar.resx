@@ -278,7 +278,7 @@
     <value>تطبيق رفع القلم وخفضه</value>
   </data>
   <data name="LblSplitSubFirst.Text" xml:space="preserve">
-    <value>إدراج في البداية</value>
+    <value>أدرج في بداية كل مسار</value>
   </data>
   <data name="LblSplitSubroutine.Text" xml:space="preserve">
     <value>ملف</value>
@@ -399,5 +399,34 @@
   </data>
   <data name="LblSetupPenChangeScriptProbe.Text" xml:space="preserve">
     <value>بريمج لتعويض طول الأداة</value>
+  </data>
+  <data name="nUDImportGCPWMP94.ToolTip" xml:space="preserve">
+    <value>اضبط قيمة S للمستوى المنخفض جداً.
+الروتين الفرعي P94</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="nUDImportGCPWMP93.ToolTip" xml:space="preserve">
+    <value>اضبط قيمة S للوضع العلوي الأقصى.
+الروتين الفرعي P93</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="LblBrushAngle.Text" xml:space="preserve">
+    <value>زاوية الدوران</value>
+  </data>
+  <data name="LblBrushOffset.Text" xml:space="preserve">
+    <value>الإزاحة عن نقطة الارتكاز</value>
+  </data>
+  <data name="LblBrushEnable.Text" xml:space="preserve">
+    <value>تفعيل تعويض السحب</value>
+  </data>
+  <data name="LblBrushInfo.Text" xml:space="preserve">
+    <value>مراعاة سلوك السحب الخاص بالفرشاة</value>
+  </data>
+  <data name="LblBrushHeadline.Text" xml:space="preserve">
+    <value>إضافة تعويض السحب</value>
+  </data>
+  <data name="BtnBrush.Text" xml:space="preserve">
+    <value>فرشاة</value>
+    <comment>b4</comment>
   </data>
 </root>

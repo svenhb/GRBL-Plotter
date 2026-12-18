@@ -278,7 +278,7 @@ Sottoprogramma P90</value>
     <value>Applica Penna - su - giù</value>
   </data>
   <data name="LblSplitSubFirst.Text" xml:space="preserve">
-    <value>Inserisci all'inizio</value>
+    <value>Inserire all'inizio di ogni percorso</value>
   </data>
   <data name="LblSplitSubroutine.Text" xml:space="preserve">
     <value>File</value>
@@ -367,5 +367,30 @@ Sottoprogramma P90</value>
   </data>
   <data name="LblSetupPenChangeScriptProbe.Text" xml:space="preserve">
     <value>Script: compensazione lunghezza utensile</value>
+  </data>
+  <data name="nUDImportGCPWMP94.ToolTip" xml:space="preserve">
+    <value>Impostare il valore S per la posizione più bassa.
+Sottoprogramma P94</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="nUDImportGCPWMP93.ToolTip" xml:space="preserve">
+    <value>Impostare il valore S per la posizione di massima altezza.
+Sottoprogramma P93</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="LblBrushAngle.Text" xml:space="preserve">
+    <value>Angolo di rotazione</value>
+  </data>
+  <data name="LblBrushOffset.Text" xml:space="preserve">
+    <value>Offset rispetto al punto di rotazione</value>
+  </data>
+  <data name="LblBrushEnable.Text" xml:space="preserve">
+    <value>Abilita la compensazione del trascinamento</value>
+  </data>
+  <data name="LblBrushInfo.Text" xml:space="preserve">
+    <value>Gestisci il comportamento di trascinamento del pennello</value>
+  </data>
+  <data name="LblBrushHeadline.Text" xml:space="preserve">
+    <value>Aggiungi la compensazione del trascinamento</value>
   </data>
 </root>

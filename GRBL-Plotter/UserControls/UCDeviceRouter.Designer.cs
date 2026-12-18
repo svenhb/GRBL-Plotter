@@ -185,6 +185,7 @@
             0});
             this.NudDeviceRouterSpindle.Name = "NudDeviceRouterSpindle";
             this.NudDeviceRouterSpindle.Value = global::GrblPlotter.Properties.Settings.Default.DeviceRouterSpindle;
+            this.NudDeviceRouterSpindle.ValueChanged += new System.EventHandler(this.NudDeviceRouter_ValueChanged);
             // 
             // NudDeviceRouterFeedZ
             // 

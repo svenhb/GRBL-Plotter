@@ -23,7 +23,6 @@
 using GrblPlotter.Helper;
 using NLog;
 using System;
-using System.CodeDom;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows.Forms;
@@ -39,6 +38,7 @@ namespace GrblPlotter.UserControls
         private string _SpindleSet = "0";
         private readonly ToolProperty toolProp = new ToolProperty();
         private OptionPropHatchFill fill = new OptionPropHatchFill();
+        private bool ToolEnabled = true;
 
         private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
 
@@ -112,12 +112,15 @@ namespace GrblPlotter.UserControls
 
             toolProp.Laser.UseSorZ = false;
 
+            SpindleSet = NudDeviceRouterSpindle.Value.ToString();
+
             MyControl.SetToolsProperties(DeviceSelection.Router, toolProp);
         }
         private void NudDeviceRouter_ValueChanged(object sender, EventArgs e)
         {
             UpdateTools();
             MyControl.SettingWasChanged(true);
+            OnRaiseGuiControlEvent(new UserControlGuiControlEventArgs(GuiControl.toolPropertyChanged, 2));
         }
         private void SetBtnFillColor()
         {
@@ -171,6 +174,9 @@ namespace GrblPlotter.UserControls
                 new ControlDefaults(Localization.GetString("deviceSetupOffsetOriginY"), "DeviceRouterOffsetOriginY", new decimal[] { -100m, 100m, 1m, 1m }),
                 new ControlDefaults(Localization.GetString("deviceSetupPathOptimation"), "DeviceRouterPathOptimation")
             };
+            if (!ToolEnabled)
+                cd.RemoveAt(0);
+
             MyControl.ShowSimpleSetup(LblSetupHeadline.Text, "", Cursor.Position, cd);
             MyControl.SettingWasChanged(true);
             UpdateTools();
@@ -225,14 +231,6 @@ namespace GrblPlotter.UserControls
                 new ControlDefaults(LblZPassesEnable.Text, "importGCZIncEnable"),
                 new ControlDefaults(LblZPassesDepth.Text, "importGCZIncrement", new decimal[] { 0.1m, 100m, 0.1m, 2m }),
                 new ControlDefaults(LblZPassesStartAtZero.Text, "importGCZIncStartZero")
-            //    new ControlDefaults(LblDragToolPercent.Text, "importGCDragKnifePercent", new decimal[] { 1m, 100m, 1m, 0m }),
-            //    new ControlDefaults(LblDragToolAngle.Text, "importGCDragKnifeAngle", new decimal[] { 0m, 180m, 1m, 0m }),
-            //    new ControlDefaults(LblDragToolTangentialEnable.Text, "importGCDragKnifeUse")
-        /*      {"Z Inc enable",        "importGCZIncEnable",     ""},
-            {"Z Increment at zero", "importGCZIncStartZero",""},
-            {"Z Increment",         "importGCZIncrement",   ""},
-            {"Z Increment no up",   "importGCZIncNoZUp",    ""},
-            {"Z Prevent Spindle","importGCZPreventSpindle", ""},*/
           };
             MyControl.ShowSimpleSetup(LblZPassesHeadline.Text, LblZPassesInfo.Text, Cursor.Position, cd);
             MyControl.SettingWasChanged(true);
@@ -250,5 +248,17 @@ namespace GrblPlotter.UserControls
         }
         #endregion
 
+        internal void SetEnable(bool enable)
+        {
+            ToolEnabled = enable;
+            NudDeviceRouterFeedXY.Enabled = enable;
+            NudDeviceRouterFeedZ.Enabled = enable;
+            NudDeviceRouterZDown.Enabled = enable;
+            NudDeviceRouterZUp.Enabled = enable;
+        }
+        internal void UpdateVisibillity()
+        {
+            SetBtnFillColor();
+        }
     }
 }

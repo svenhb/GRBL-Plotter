@@ -133,10 +133,6 @@
     <value>Установите положения для «крайне вверх» и «перемешивание»</value>
     <comment>tt</comment>
   </data>
-  <data name="btnGCPWMZero.Text" xml:space="preserve">
-    <value>Обнуление</value>
-    <comment>btn</comment>
-  </data>
   <data name="btnGCPWMZero.ToolTip" xml:space="preserve">
     <value>Переместите ручку вниз, ручка коснется бумаги</value>
     <comment>tt</comment>
@@ -171,10 +167,6 @@
   <data name="nUDImportGCDlyUp.ToolTip" xml:space="preserve">
     <value>Задержка в секундах после применения значения s</value>
     <comment>tt</comment>
-  </data>
-  <data name="btnGCPWMUp.Text" xml:space="preserve">
-    <value>Вверх</value>
-    <comment>btn</comment>
   </data>
   <data name="btnGCPWMUp.ToolTip" xml:space="preserve">
     <value>Переместите ручку вверх, над бумагой</value>
@@ -278,7 +270,7 @@
     <value>Применить перо вверх-вниз</value>
   </data>
   <data name="LblSplitSubFirst.Text" xml:space="preserve">
-    <value>Вставить в начало</value>
+    <value>Вставить в начало каждого пути</value>
   </data>
   <data name="LblSplitSubroutine.Text" xml:space="preserve">
     <value>Файл</value>
@@ -367,5 +359,30 @@
   </data>
   <data name="LblSetupPenChangeScriptProbe.Text" xml:space="preserve">
     <value>Скрипт: коррекция длины инструмента</value>
+  </data>
+  <data name="nUDImportGCPWMP94.ToolTip" xml:space="preserve">
+    <value>Установите значение S для нижнего положения.
+Подпрограмма P94</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="nUDImportGCPWMP93.ToolTip" xml:space="preserve">
+    <value>Установите значение S для верхнего положения.
+Подпрограмма P93</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="LblBrushAngle.Text" xml:space="preserve">
+    <value>Угол поворота</value>
+  </data>
+  <data name="LblBrushOffset.Text" xml:space="preserve">
+    <value>Смещение относительно точки вращения</value>
+  </data>
+  <data name="LblBrushEnable.Text" xml:space="preserve">
+    <value>Включить компенсацию сопротивления</value>
+  </data>
+  <data name="LblBrushInfo.Text" xml:space="preserve">
+    <value>Учитывать сопротивление кисти</value>
+  </data>
+  <data name="LblBrushHeadline.Text" xml:space="preserve">
+    <value>Добавить компенсацию сопротивления</value>
   </data>
 </root>

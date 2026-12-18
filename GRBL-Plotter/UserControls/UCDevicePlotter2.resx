@@ -144,9 +144,11 @@
   <data name="BtnPenUp.Text" xml:space="preserve">
     <value>Pen Up</value>
   </data>
+  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
   <data name="BtnPenUp.ToolTip" xml:space="preserve">
     <value>Pen up</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;BtnPenUp.Name" xml:space="preserve">
     <value>BtnPenUp</value>
@@ -186,7 +188,6 @@
   </data>
   <data name="BtnPenDown.ToolTip" xml:space="preserve">
     <value>Pen down</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;BtnPenDown.Name" xml:space="preserve">
     <value>BtnPenDown</value>
@@ -226,7 +227,6 @@
   </data>
   <data name="BtnPenZero.ToolTip" xml:space="preserve">
     <value>Pen zero</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;BtnPenZero.Name" xml:space="preserve">
     <value>BtnPenZero</value>
@@ -306,6 +306,36 @@
   <data name="&gt;&gt;btnCustom1.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
+  <data name="BtnStartToolSplit.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="BtnStartToolSplit.Location" type="System.Drawing.Point, System.Drawing">
+    <value>116, 36</value>
+  </data>
+  <data name="BtnStartToolSplit.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 23</value>
+  </data>
+  <data name="BtnStartToolSplit.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="BtnStartToolSplit.Text" xml:space="preserve">
+    <value>Split</value>
+  </data>
+  <data name="BtnStartToolSplit.ToolTip" xml:space="preserve">
+    <value>Run script 'Split' paths</value>
+  </data>
+  <data name="&gt;&gt;BtnStartToolSplit.Name" xml:space="preserve">
+    <value>BtnStartToolSplit</value>
+  </data>
+  <data name="&gt;&gt;BtnStartToolSplit.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;BtnStartToolSplit.Parent" xml:space="preserve">
+    <value>GbToolChange</value>
+  </data>
+  <data name="&gt;&gt;BtnStartToolSplit.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="BtnStartToolProbe.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -321,6 +351,9 @@
   <data name="BtnStartToolProbe.Text" xml:space="preserve">
     <value>Probe</value>
   </data>
+  <data name="BtnStartToolProbe.ToolTip" xml:space="preserve">
+    <value>Run script 'Probe'</value>
+  </data>
   <data name="&gt;&gt;BtnStartToolProbe.Name" xml:space="preserve">
     <value>BtnStartToolProbe</value>
   </data>
@@ -331,7 +364,7 @@
     <value>GbToolChange</value>
   </data>
   <data name="&gt;&gt;BtnStartToolProbe.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="BtnStartToolSelect.Location" type="System.Drawing.Point, System.Drawing">
     <value>1, 14</value>
@@ -345,6 +378,9 @@
   <data name="BtnStartToolSelect.Text" xml:space="preserve">
     <value>Select</value>
   </data>
+  <data name="BtnStartToolSelect.ToolTip" xml:space="preserve">
+    <value>Run script 'Select'</value>
+  </data>
   <data name="&gt;&gt;BtnStartToolSelect.Name" xml:space="preserve">
     <value>BtnStartToolSelect</value>
   </data>
@@ -355,10 +391,10 @@
     <value>GbToolChange</value>
   </data>
   <data name="&gt;&gt;BtnStartToolSelect.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="NudToolNr.Location" type="System.Drawing.Point, System.Drawing">
-    <value>124, 24</value>
+    <value>127, 17</value>
   </data>
   <data name="NudToolNr.Size" type="System.Drawing.Size, System.Drawing">
     <value>36, 20</value>
@@ -371,7 +407,6 @@
   </data>
   <data name="NudToolNr.ToolTip" xml:space="preserve">
     <value>Pen number to take</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;NudToolNr.Name" xml:space="preserve">
     <value>NudToolNr</value>
@@ -383,7 +418,7 @@
     <value>GbToolChange</value>
   </data>
   <data name="&gt;&gt;NudToolNr.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="BtnStartToolTake.Location" type="System.Drawing.Point, System.Drawing">
     <value>58, 14</value>
@@ -398,8 +433,7 @@
     <value>Take</value>
   </data>
   <data name="BtnStartToolTake.ToolTip" xml:space="preserve">
-    <value>Take pen from pen storage and hold in gripper</value>
-    <comment>tt</comment>
+    <value>Run script 'Get' - Take pen from pen storage and hold in gripper</value>
   </data>
   <data name="&gt;&gt;BtnStartToolTake.Name" xml:space="preserve">
     <value>BtnStartToolTake</value>
@@ -411,38 +445,37 @@
     <value>GbToolChange</value>
   </data>
   <data name="&gt;&gt;BtnStartToolTake.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
-  <data name="BtnToolRemove.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+  <data name="BtnStartToolRemove.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="BtnToolRemove.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="BtnStartToolRemove.Location" type="System.Drawing.Point, System.Drawing">
     <value>1, 36</value>
   </data>
-  <data name="BtnToolRemove.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="BtnStartToolRemove.Size" type="System.Drawing.Size, System.Drawing">
     <value>60, 23</value>
   </data>
-  <data name="BtnToolRemove.TabIndex" type="System.Int32, mscorlib">
+  <data name="BtnStartToolRemove.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
   </data>
-  <data name="BtnToolRemove.Text" xml:space="preserve">
+  <data name="BtnStartToolRemove.Text" xml:space="preserve">
     <value>Remove</value>
   </data>
-  <data name="BtnToolRemove.ToolTip" xml:space="preserve">
-    <value>Remove pen from gripper, put into pen storage </value>
-    <comment>tt</comment>
+  <data name="BtnStartToolRemove.ToolTip" xml:space="preserve">
+    <value>Run script 'Put' - Remove pen from gripper, put into pen storage </value>
   </data>
-  <data name="&gt;&gt;BtnToolRemove.Name" xml:space="preserve">
-    <value>BtnToolRemove</value>
+  <data name="&gt;&gt;BtnStartToolRemove.Name" xml:space="preserve">
+    <value>BtnStartToolRemove</value>
   </data>
-  <data name="&gt;&gt;BtnToolRemove.Type" xml:space="preserve">
+  <data name="&gt;&gt;BtnStartToolRemove.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;BtnToolRemove.Parent" xml:space="preserve">
+  <data name="&gt;&gt;BtnStartToolRemove.Parent" xml:space="preserve">
     <value>GbToolChange</value>
   </data>
-  <data name="&gt;&gt;BtnToolRemove.ZOrder" xml:space="preserve">
-    <value>4</value>
+  <data name="&gt;&gt;BtnStartToolRemove.ZOrder" xml:space="preserve">
+    <value>5</value>
   </data>
   <data name="GbToolChange.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Bottom</value>
@@ -457,7 +490,7 @@
     <value>7</value>
   </data>
   <data name="GbToolChange.Text" xml:space="preserve">
-    <value>Tool change scripts</value>
+    <value>Tool change and split scripts</value>
   </data>
   <data name="&gt;&gt;GbToolChange.Name" xml:space="preserve">
     <value>GbToolChange</value>
@@ -485,7 +518,6 @@
   </data>
   <data name="BtnGripperOpen.ToolTip" xml:space="preserve">
     <value>Send code to open the gripper of the pen holder</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;BtnGripperOpen.Name" xml:space="preserve">
     <value>BtnGripperOpen</value>
@@ -516,7 +548,6 @@
   </data>
   <data name="BtnGripperClose.ToolTip" xml:space="preserve">
     <value>Send code to close the gripper of the pen holder</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;BtnGripperClose.Name" xml:space="preserve">
     <value>BtnGripperClose</value>
@@ -547,7 +578,6 @@
   </data>
   <data name="checkBox1.ToolTip" xml:space="preserve">
     <value>Status of the pen gripper, to decide if pen needs to be removed from gripper first</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;checkBox1.Name" xml:space="preserve">
     <value>checkBox1</value>
@@ -645,6 +675,9 @@
   <data name="TableLayoutPanel1.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
     <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="BtnPenUp" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="BtnPenDown" Row="2" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="BtnPenZero" Row="1" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="BtnPenDownUp" Row="1" RowSpan="2" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="btnCustom1" Row="0" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="PanelPenChange" Row="3" RowSpan="1" Column="0" ColumnSpan="2" /&gt;&lt;/Controls&gt;&lt;Columns Styles="Percent,50,Percent,50" /&gt;&lt;Rows Styles="Absolute,23,Absolute,23,Absolute,23,AutoSize,0" /&gt;&lt;/TableLayoutSettings&gt;</value>
   </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
     <value>96, 96</value>
   </data>
@@ -666,10 +699,4 @@
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.UserControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
 </root>

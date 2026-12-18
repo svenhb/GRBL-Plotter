@@ -21,7 +21,6 @@
 */
 
 using GrblPlotter.Helper;
-using GrblPlotter.MachineControl;
 using NLog;
 using System;
 using System.Collections.Generic;
@@ -37,6 +36,7 @@ namespace GrblPlotter.UserControls
         private readonly float DpiScaling;
         private readonly ToolProperty toolProp = new ToolProperty();
         private OptionPropHatchFill fill = new OptionPropHatchFill();
+        private bool ToolEnabled = true;
 
         private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
 
@@ -92,6 +92,9 @@ namespace GrblPlotter.UserControls
             {
                 OnRaiseCmdEvent(new UserControlCmdEventArgs(string.Format("M3 S{0}", nUDImportGCPWMUp.Value).Replace(",", "."), 0, sender, e));
             }
+            UpdateTools();
+            MyControl.SettingWasChanged(true);
+            OnRaiseGuiControlEvent(new UserControlGuiControlEventArgs(GuiControl.toolPropertyChanged, 1));
         }
 
         private void NudImportGCPWMDown_ValueChanged(object sender, EventArgs e)
@@ -100,8 +103,9 @@ namespace GrblPlotter.UserControls
             {
                 OnRaiseCmdEvent(new UserControlCmdEventArgs(string.Format("M3 S{0}", nUDImportGCPWMDown.Value).Replace(",", "."), 0, sender, e));
             }
-            MyControl.SettingWasChanged(true);
             UpdateTools();
+            MyControl.SettingWasChanged(true);
+            OnRaiseGuiControlEvent(new UserControlGuiControlEventArgs(GuiControl.toolPropertyChanged, 1));
         }
 
         private void BtnGCPWMZero_Click(object sender, EventArgs e)
@@ -207,6 +211,9 @@ namespace GrblPlotter.UserControls
                 new ControlDefaults(Localization.GetString("deviceSetupOffsetOriginY"), "DevicePlotterOffsetOriginY", new decimal[] { -100m, 100m, 1m, 1m }),
                 new ControlDefaults(Localization.GetString("deviceSetupPathOptimation"), "DevicePlotterPathOptimation"),
             };
+            if (!ToolEnabled)
+                cd.RemoveAt(0);
+
             MyControl.ShowSimpleSetup(LblSetupHeadline.Text, "", Cursor.Position, cd);
             UpdateTools();
             MyControl.SettingWasChanged(true);
@@ -250,6 +257,7 @@ namespace GrblPlotter.UserControls
             MyControl.ShowSimpleSetup(LblSplitHeadline.Text, LblSplitInfo.Text, Cursor.Position, cd);
             MyControl.SettingWasChanged(true);
             SetBtnFillColor();
+            OnRaiseGuiControlEvent(new UserControlGuiControlEventArgs(GuiControl.guiUpdate, 98));
         }
         private void BtnZProfile_Click(object sender, EventArgs e)
         {
@@ -263,6 +271,19 @@ namespace GrblPlotter.UserControls
             MyControl.SettingWasChanged(true);
             SetBtnFillColor();
         }
+        private void BtnBrush_Click(object sender, EventArgs e)
+        {
+            List<ControlDefaults> cd = new List<ControlDefaults>
+            {
+                new ControlDefaults(LblBrushEnable.Text, "importGCDragKnifeEnable"),
+                new ControlDefaults(LblBrushOffset.Text, "importGCDragKnifeLength", new decimal[] { 0m, 100m, 0.1m, 1m }),
+                new ControlDefaults(LblBrushAngle.Text, "importGCDragKnifeAngle", new decimal[] { 0m, 180m, 5m, 0m })
+            };
+            MyControl.ShowSimpleSetup(LblBrushHeadline.Text, LblBrushInfo.Text, Cursor.Position, cd);
+            MyControl.SettingWasChanged(true);
+            SetBtnFillColor();
+
+        }
 
         private void BtnPenChange_Click(object sender, EventArgs e)
         {
@@ -275,7 +296,7 @@ namespace GrblPlotter.UserControls
 
             OnRaiseGuiControlEvent(new UserControlGuiControlEventArgs(GuiControl.openForm, 33));
             SetBtnFillColor();
-        //    MyControl.SettingWasChanged(true);
+            //    MyControl.SettingWasChanged(true);
         }
         #endregion
         private void LocalOnRaiseCmdEvent(object sender, UserControlCmdEventArgs e)
@@ -291,7 +312,10 @@ namespace GrblPlotter.UserControls
             BtnSplit.BackColor = Properties.Settings.Default.importGCLineSegmentation ? MyControl.ButtonActive : MyControl.ButtonInactive;
             BtnSplit.ForeColor = Colors.ContrastColor(BtnSplit.BackColor);
             BtnZProfile.BackColor = Properties.Settings.Default.DevicePlotterAddZGradientEnable ? MyControl.ButtonActive : MyControl.ButtonInactive;
-            BtnZProfile.ForeColor = Colors.ContrastColor(BtnSplit.BackColor);
+            BtnZProfile.ForeColor = Colors.ContrastColor(BtnZProfile.BackColor);
+            BtnBrush.BackColor = Properties.Settings.Default.importGCDragKnifeEnable ? MyControl.ButtonActive : MyControl.ButtonInactive;
+            BtnBrush.ForeColor = Colors.ContrastColor(BtnBrush.BackColor);
+
             BtnPenChange.BackColor = !Properties.Settings.Default.DevicePlotterPenChangeRBNo ? MyControl.ButtonActive : MyControl.ButtonInactive;
             BtnPenChange.ForeColor = Colors.ContrastColor(BtnPenChange.BackColor);
         }
@@ -304,8 +328,10 @@ namespace GrblPlotter.UserControls
 
         private void NudDevicePlotter_ValueChanged(object sender, EventArgs e)
         {
-            MyControl.SettingWasChanged(true);
             UpdateTools();
+            MyControl.SettingWasChanged(true);
+			Logger.Trace("Trigger UpdateValuesToolListElements");
+            OnRaiseGuiControlEvent(new UserControlGuiControlEventArgs(GuiControl.toolPropertyChanged, 1));
         }
 
         private void TcServoZAxis_DrawItem(object sender, DrawItemEventArgs e)
@@ -349,6 +375,18 @@ namespace GrblPlotter.UserControls
             else
                 CbDepthControl.BackColor = SystemColors.Control;
             MyControl.SettingWasChanged(true);
+        }
+
+        internal void SetEnable(bool enable)
+        {
+            ToolEnabled = enable;
+            TcServoZAxis.Enabled = enable;
+            NudDevicePlotterFeedXY.Enabled = enable;
+            BtnFill.Enabled = enable;
+        }
+        internal void UpdateVisibillity()
+        {
+            SetBtnFillColor();
         }
     }
 }

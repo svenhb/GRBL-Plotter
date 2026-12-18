@@ -37,22 +37,23 @@
             this.BtnPenDownUp = new System.Windows.Forms.Button();
             this.btnCustom1 = new System.Windows.Forms.Button();
             this.PanelPenChange = new System.Windows.Forms.Panel();
-            this.BtnGripperClose = new System.Windows.Forms.Button();
-            this.BtnGripperOpen = new System.Windows.Forms.Button();
+            this.GbToolChange = new System.Windows.Forms.GroupBox();
+            this.BtnStartToolProbe = new System.Windows.Forms.Button();
+            this.BtnStartToolSelect = new System.Windows.Forms.Button();
             this.NudToolNr = new System.Windows.Forms.NumericUpDown();
             this.BtnStartToolTake = new System.Windows.Forms.Button();
+            this.BtnStartToolRemove = new System.Windows.Forms.Button();
+            this.GbGripper = new System.Windows.Forms.GroupBox();
+            this.BtnGripperOpen = new System.Windows.Forms.Button();
+            this.BtnGripperClose = new System.Windows.Forms.Button();
             this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.BtnToolRemove = new System.Windows.Forms.Button();
-            this.GbGripper = new System.Windows.Forms.GroupBox();
-            this.GbToolChange = new System.Windows.Forms.GroupBox();
-            this.BtnStartToolSelect = new System.Windows.Forms.Button();
-            this.BtnStartToolProbe = new System.Windows.Forms.Button();
+            this.BtnStartToolSplit = new System.Windows.Forms.Button();
             this.TableLayoutPanel1.SuspendLayout();
             this.PanelPenChange.SuspendLayout();
+            this.GbToolChange.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NudToolNr)).BeginInit();
             this.GbGripper.SuspendLayout();
-            this.GbToolChange.SuspendLayout();
             this.SuspendLayout();
             // 
             // TableLayoutPanel1
@@ -114,21 +115,33 @@
             resources.ApplyResources(this.PanelPenChange, "PanelPenChange");
             this.PanelPenChange.Name = "PanelPenChange";
             // 
-            // BtnGripperClose
+            // GbToolChange
             // 
-            resources.ApplyResources(this.BtnGripperClose, "BtnGripperClose");
-            this.BtnGripperClose.Name = "BtnGripperClose";
-            this.toolTip1.SetToolTip(this.BtnGripperClose, resources.GetString("BtnGripperClose.ToolTip"));
-            this.BtnGripperClose.UseVisualStyleBackColor = true;
-            this.BtnGripperClose.Click += new System.EventHandler(this.BtnGripperClose_Click);
+            this.GbToolChange.Controls.Add(this.BtnStartToolSplit);
+            this.GbToolChange.Controls.Add(this.BtnStartToolProbe);
+            this.GbToolChange.Controls.Add(this.BtnStartToolSelect);
+            this.GbToolChange.Controls.Add(this.NudToolNr);
+            this.GbToolChange.Controls.Add(this.BtnStartToolTake);
+            this.GbToolChange.Controls.Add(this.BtnStartToolRemove);
+            resources.ApplyResources(this.GbToolChange, "GbToolChange");
+            this.GbToolChange.Name = "GbToolChange";
+            this.GbToolChange.TabStop = false;
             // 
-            // BtnGripperOpen
+            // BtnStartToolProbe
             // 
-            resources.ApplyResources(this.BtnGripperOpen, "BtnGripperOpen");
-            this.BtnGripperOpen.Name = "BtnGripperOpen";
-            this.toolTip1.SetToolTip(this.BtnGripperOpen, resources.GetString("BtnGripperOpen.ToolTip"));
-            this.BtnGripperOpen.UseVisualStyleBackColor = true;
-            this.BtnGripperOpen.Click += new System.EventHandler(this.BtnGripperOpen_Click);
+            resources.ApplyResources(this.BtnStartToolProbe, "BtnStartToolProbe");
+            this.BtnStartToolProbe.Name = "BtnStartToolProbe";
+            this.toolTip1.SetToolTip(this.BtnStartToolProbe, resources.GetString("BtnStartToolProbe.ToolTip"));
+            this.BtnStartToolProbe.UseVisualStyleBackColor = true;
+            this.BtnStartToolProbe.Click += new System.EventHandler(this.BtnStartToolProbe_Click);
+            // 
+            // BtnStartToolSelect
+            // 
+            resources.ApplyResources(this.BtnStartToolSelect, "BtnStartToolSelect");
+            this.BtnStartToolSelect.Name = "BtnStartToolSelect";
+            this.toolTip1.SetToolTip(this.BtnStartToolSelect, resources.GetString("BtnStartToolSelect.ToolTip"));
+            this.BtnStartToolSelect.UseVisualStyleBackColor = true;
+            this.BtnStartToolSelect.Click += new System.EventHandler(this.BtnStartToolSelect_Click);
             // 
             // NudToolNr
             // 
@@ -159,22 +172,13 @@
             this.BtnStartToolTake.UseVisualStyleBackColor = true;
             this.BtnStartToolTake.Click += new System.EventHandler(this.BtnStartToolTake_Click);
             // 
-            // checkBox1
+            // BtnStartToolRemove
             // 
-            resources.ApplyResources(this.checkBox1, "checkBox1");
-            this.checkBox1.Checked = global::GrblPlotter.Properties.Settings.Default.DevicePlotterPenInHolder;
-            this.checkBox1.DataBindings.Add(new System.Windows.Forms.Binding("Checked", global::GrblPlotter.Properties.Settings.Default, "DevicePlotterPenInHolder", true, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged));
-            this.checkBox1.Name = "checkBox1";
-            this.toolTip1.SetToolTip(this.checkBox1, resources.GetString("checkBox1.ToolTip"));
-            this.checkBox1.UseVisualStyleBackColor = true;
-            // 
-            // BtnToolRemove
-            // 
-            resources.ApplyResources(this.BtnToolRemove, "BtnToolRemove");
-            this.BtnToolRemove.Name = "BtnToolRemove";
-            this.toolTip1.SetToolTip(this.BtnToolRemove, resources.GetString("BtnToolRemove.ToolTip"));
-            this.BtnToolRemove.UseVisualStyleBackColor = true;
-            this.BtnToolRemove.Click += new System.EventHandler(this.BtnStartToolRemove_Click);
+            resources.ApplyResources(this.BtnStartToolRemove, "BtnStartToolRemove");
+            this.BtnStartToolRemove.Name = "BtnStartToolRemove";
+            this.toolTip1.SetToolTip(this.BtnStartToolRemove, resources.GetString("BtnStartToolRemove.ToolTip"));
+            this.BtnStartToolRemove.UseVisualStyleBackColor = true;
+            this.BtnStartToolRemove.Click += new System.EventHandler(this.BtnStartToolRemove_Click);
             // 
             // GbGripper
             // 
@@ -185,30 +189,38 @@
             this.GbGripper.Name = "GbGripper";
             this.GbGripper.TabStop = false;
             // 
-            // GbToolChange
+            // BtnGripperOpen
             // 
-            this.GbToolChange.Controls.Add(this.BtnStartToolProbe);
-            this.GbToolChange.Controls.Add(this.BtnStartToolSelect);
-            this.GbToolChange.Controls.Add(this.NudToolNr);
-            this.GbToolChange.Controls.Add(this.BtnStartToolTake);
-            this.GbToolChange.Controls.Add(this.BtnToolRemove);
-            resources.ApplyResources(this.GbToolChange, "GbToolChange");
-            this.GbToolChange.Name = "GbToolChange";
-            this.GbToolChange.TabStop = false;
+            resources.ApplyResources(this.BtnGripperOpen, "BtnGripperOpen");
+            this.BtnGripperOpen.Name = "BtnGripperOpen";
+            this.toolTip1.SetToolTip(this.BtnGripperOpen, resources.GetString("BtnGripperOpen.ToolTip"));
+            this.BtnGripperOpen.UseVisualStyleBackColor = true;
+            this.BtnGripperOpen.Click += new System.EventHandler(this.BtnGripperOpen_Click);
             // 
-            // BtnStartToolSelect
+            // BtnGripperClose
             // 
-            resources.ApplyResources(this.BtnStartToolSelect, "BtnStartToolSelect");
-            this.BtnStartToolSelect.Name = "BtnStartToolSelect";
-            this.BtnStartToolSelect.UseVisualStyleBackColor = true;
-            this.BtnStartToolSelect.Click += new System.EventHandler(this.BtnStartToolSelect_Click);
+            resources.ApplyResources(this.BtnGripperClose, "BtnGripperClose");
+            this.BtnGripperClose.Name = "BtnGripperClose";
+            this.toolTip1.SetToolTip(this.BtnGripperClose, resources.GetString("BtnGripperClose.ToolTip"));
+            this.BtnGripperClose.UseVisualStyleBackColor = true;
+            this.BtnGripperClose.Click += new System.EventHandler(this.BtnGripperClose_Click);
             // 
-            // BtnStartToolProbe
+            // checkBox1
             // 
-            resources.ApplyResources(this.BtnStartToolProbe, "BtnStartToolProbe");
-            this.BtnStartToolProbe.Name = "BtnStartToolProbe";
-            this.BtnStartToolProbe.UseVisualStyleBackColor = true;
-            this.BtnStartToolProbe.Click += new System.EventHandler(this.BtnStartToolProbe_Click);
+            resources.ApplyResources(this.checkBox1, "checkBox1");
+            this.checkBox1.Checked = global::GrblPlotter.Properties.Settings.Default.DevicePlotterPenInHolder;
+            this.checkBox1.DataBindings.Add(new System.Windows.Forms.Binding("Checked", global::GrblPlotter.Properties.Settings.Default, "DevicePlotterPenInHolder", true, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged));
+            this.checkBox1.Name = "checkBox1";
+            this.toolTip1.SetToolTip(this.checkBox1, resources.GetString("checkBox1.ToolTip"));
+            this.checkBox1.UseVisualStyleBackColor = true;
+            // 
+            // BtnStartToolSplit
+            // 
+            resources.ApplyResources(this.BtnStartToolSplit, "BtnStartToolSplit");
+            this.BtnStartToolSplit.Name = "BtnStartToolSplit";
+            this.toolTip1.SetToolTip(this.BtnStartToolSplit, resources.GetString("BtnStartToolSplit.ToolTip"));
+            this.BtnStartToolSplit.UseVisualStyleBackColor = true;
+            this.BtnStartToolSplit.Click += new System.EventHandler(this.BtnStartToolSplit_Click);
             // 
             // UCDevicePlotter2
             // 
@@ -220,10 +232,10 @@
             this.TableLayoutPanel1.ResumeLayout(false);
             this.TableLayoutPanel1.PerformLayout();
             this.PanelPenChange.ResumeLayout(false);
+            this.GbToolChange.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.NudToolNr)).EndInit();
             this.GbGripper.ResumeLayout(false);
             this.GbGripper.PerformLayout();
-            this.GbToolChange.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -242,10 +254,11 @@
         private System.Windows.Forms.NumericUpDown NudToolNr;
         private System.Windows.Forms.Button BtnGripperClose;
         private System.Windows.Forms.Button BtnGripperOpen;
-        private System.Windows.Forms.Button BtnToolRemove;
+        private System.Windows.Forms.Button BtnStartToolRemove;
         private System.Windows.Forms.GroupBox GbGripper;
         private System.Windows.Forms.GroupBox GbToolChange;
         private System.Windows.Forms.Button BtnStartToolSelect;
         private System.Windows.Forms.Button BtnStartToolProbe;
+        private System.Windows.Forms.Button BtnStartToolSplit;
     }
 }

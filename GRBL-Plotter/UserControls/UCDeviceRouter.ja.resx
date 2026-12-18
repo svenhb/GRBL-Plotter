@@ -252,7 +252,7 @@
   </data>
   <data name="BtnZPasses.Text" xml:space="preserve">
     <value>Zパス</value>
-    <comment>1</comment>
+    <comment>btn5</comment>
   </data>
   <data name="LblSpindleSpeedDelay.Text" xml:space="preserve">
     <value>主軸立ち上がり遅延</value>

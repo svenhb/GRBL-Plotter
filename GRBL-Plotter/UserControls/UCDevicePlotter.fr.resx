@@ -278,7 +278,7 @@ Sous-programme P90</value>
     <value>Appliquer l'action « Levée/Relâchée du stylo »</value>
   </data>
   <data name="LblSplitSubFirst.Text" xml:space="preserve">
-    <value>Insérer au début</value>
+    <value>Insérer au début de chaque chemin</value>
   </data>
   <data name="LblSplitSubroutine.Text" xml:space="preserve">
     <value>Fichier</value>
@@ -367,5 +367,30 @@ Sous-programme P90</value>
   </data>
   <data name="LblSetupPenChangeScriptProbe.Text" xml:space="preserve">
     <value>Script : compensation de longueur d'outil</value>
+  </data>
+  <data name="nUDImportGCPWMP94.ToolTip" xml:space="preserve">
+    <value>Définir la valeur S pour la position basse.
+Sous-programme P94</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="nUDImportGCPWMP93.ToolTip" xml:space="preserve">
+    <value>Définir la valeur S pour la position haute.
+Sous-programme P93</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="LblBrushAngle.Text" xml:space="preserve">
+    <value>Angle de rotation</value>
+  </data>
+  <data name="LblBrushOffset.Text" xml:space="preserve">
+    <value>Décalage par rapport au point de pivot</value>
+  </data>
+  <data name="LblBrushEnable.Text" xml:space="preserve">
+    <value>Activer la compensation de la traînée</value>
+  </data>
+  <data name="LblBrushInfo.Text" xml:space="preserve">
+    <value>Gérer le comportement de traînée d'une brosse</value>
+  </data>
+  <data name="LblBrushHeadline.Text" xml:space="preserve">
+    <value>Ajouter une compensation de la traînée</value>
   </data>
 </root>

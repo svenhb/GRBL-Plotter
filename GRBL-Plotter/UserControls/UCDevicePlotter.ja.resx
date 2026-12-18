@@ -286,7 +286,7 @@
     <value>ペンアップ・ダウンを適用</value>
   </data>
   <data name="LblSplitSubFirst.Text" xml:space="preserve">
-    <value>先頭に挿入</value>
+    <value>各パスの先頭に挿入する</value>
   </data>
   <data name="LblSplitSubroutine.Text" xml:space="preserve">
     <value>ファイル</value>
@@ -399,5 +399,34 @@
   </data>
   <data name="LblSetupPenChangeScriptProbe.Text" xml:space="preserve">
     <value>工具長補正スクリプト</value>
+  </data>
+  <data name="nUDImportGCPWMP94.ToolTip" xml:space="preserve">
+    <value>S値を「Far Down（最下位置）」に設定します。
+サブルーチン P94</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="nUDImportGCPWMP93.ToolTip" xml:space="preserve">
+    <value>遠方上部用のS値を設定する。
+サブルーチンP93</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="LblBrushAngle.Text" xml:space="preserve">
+    <value>旋回角度</value>
+  </data>
+  <data name="LblBrushOffset.Text" xml:space="preserve">
+    <value>ピボットポイントからのオフセット</value>
+  </data>
+  <data name="LblBrushEnable.Text" xml:space="preserve">
+    <value>ドラッグ補正を有効にする</value>
+  </data>
+  <data name="LblBrushInfo.Text" xml:space="preserve">
+    <value>ブラシのドラッグ挙動を考慮する</value>
+  </data>
+  <data name="LblBrushHeadline.Text" xml:space="preserve">
+    <value>ドラッグ補正を追加する</value>
+  </data>
+  <data name="BtnBrush.Text" xml:space="preserve">
+    <value>ブラシ</value>
+    <comment>b4</comment>
   </data>
 </root>

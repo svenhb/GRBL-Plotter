@@ -252,7 +252,7 @@
   </data>
   <data name="BtnZPasses.Text" xml:space="preserve">
     <value>Z 向分层切削</value>
-    <comment>1</comment>
+    <comment>btn5</comment>
   </data>
   <data name="LblSpindleSpeedDelay.Text" xml:space="preserve">
     <value>主轴启动延迟</value>

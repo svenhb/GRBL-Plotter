@@ -221,8 +221,4 @@ Notez que le tracé sera modifié pour que la pointe de l'outil se trouve sur le
     <value>Activer les passes en Z</value>
     <comment>1</comment>
   </data>
-  <data name="BtnZPasses.Text" xml:space="preserve">
-    <value>Passes en Z</value>
-    <comment>1</comment>
-  </data>
 </root>

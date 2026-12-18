@@ -18,9 +18,11 @@
 */
 /*
  * 2026-04-09 GUI rework for vers. 1.8.0.0
+ * 2026-09-06 add change of Script-Button Text
 */
 
 using System;
+using System.IO;
 using System.Windows.Forms;
 
 namespace GrblPlotter.UserControls
@@ -124,6 +126,25 @@ namespace GrblPlotter.UserControls
             OnRaiseGuiControlEvent(new UserControlGuiControlEventArgs(GuiControl.customButton, btnNr));
         }
 
+        internal void UpdateBtnText()
+        {
+            BtnStartToolRemove.Text = string.IsNullOrEmpty(ToolChanger.TitlePut) ? "Remove" : ToolChanger.TitlePut;
+            BtnStartToolSelect.Text = string.IsNullOrEmpty(ToolChanger.TitleSelect) ? "Select" : ToolChanger.TitleSelect;
+            BtnStartToolTake.Text = string.IsNullOrEmpty(ToolChanger.TitleGet) ? "Take" : ToolChanger.TitleGet;
+            BtnStartToolProbe.Text = string.IsNullOrEmpty(ToolChanger.TitleProbe) ? "Probe" : ToolChanger.TitleProbe;
+            var psd = Properties.Settings.Default;
+            BtnStartToolRemove.Visible = ScriptAvailable(psd.ctrlToolScriptPut);
+            BtnStartToolSelect.Visible = ScriptAvailable(psd.ctrlToolScriptSelect);
+            BtnStartToolTake.Visible = ScriptAvailable(psd.ctrlToolScriptGet);
+            BtnStartToolProbe.Visible = ScriptAvailable(psd.ctrlToolScriptProbe);
+
+            BtnStartToolSplit.Visible = psd.importGCLineSegmentation && psd.importGCSubEnable && ScriptAvailable(psd.importGCSubroutine);
+        }
+        private bool ScriptAvailable(string script)
+        {
+            return File.Exists(Datapath.MakeAbsolutePath(script));
+        }
+
         private void BtnStartToolSelect_Click(object sender, EventArgs e)
         {
             int penNr = (int)NudToolNr.Value;
@@ -147,6 +168,12 @@ namespace GrblPlotter.UserControls
             int penNr = (int)NudToolNr.Value;
             OnRaiseCmdEvent(new UserControlCmdEventArgs(string.Format("T{0}", penNr).Replace(",", "."), 0, sender, e));
             SendScript(Properties.Settings.Default.ctrlToolScriptProbe, sender, e);
+        }
+        private void BtnStartToolSplit_Click(object sender, EventArgs e)
+        {
+            int penNr = (int)NudToolNr.Value;
+            OnRaiseCmdEvent(new UserControlCmdEventArgs(string.Format("T{0}", penNr).Replace(",", "."), 0, sender, e));
+            SendScript(Properties.Settings.Default.importGCSubroutine, sender, e);
         }
         private void SendScript(string script, object sender, EventArgs e)
         {

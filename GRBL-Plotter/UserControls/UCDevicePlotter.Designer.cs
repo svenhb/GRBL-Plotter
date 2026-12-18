@@ -70,11 +70,16 @@
             this.BtnSplit = new System.Windows.Forms.Button();
             this.BtnPenChange = new System.Windows.Forms.Button();
             this.BtnNoise = new System.Windows.Forms.Button();
+            this.BtnHelp = new System.Windows.Forms.Button();
             this.CbDepthControl = new System.Windows.Forms.CheckBox();
             this.NudDevicePlotterFeedXY = new System.Windows.Forms.NumericUpDown();
-            this.BtnHelp = new System.Windows.Forms.Button();
             this.BtnSetup = new System.Windows.Forms.Button();
             this.PanelTranslation = new System.Windows.Forms.Panel();
+            this.LblBrushAngle = new System.Windows.Forms.Label();
+            this.LblBrushOffset = new System.Windows.Forms.Label();
+            this.LblBrushEnable = new System.Windows.Forms.Label();
+            this.LblBrushInfo = new System.Windows.Forms.Label();
+            this.LblBrushHeadline = new System.Windows.Forms.Label();
             this.LblSetupPenChangeScriptProbe = new System.Windows.Forms.Label();
             this.LblSetupPenChangeScriptGet = new System.Windows.Forms.Label();
             this.LblSetupPenChangeScriptSelect = new System.Windows.Forms.Label();
@@ -110,6 +115,7 @@
             this.LblSetupToolDiameter = new System.Windows.Forms.Label();
             this.LblSetupHeadline = new System.Windows.Forms.Label();
             this.BtnZProfile = new System.Windows.Forms.Button();
+            this.BtnBrush = new System.Windows.Forms.Button();
             this.TcServoZAxis.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.PanelAdvancedS.SuspendLayout();
@@ -207,6 +213,7 @@
             0,
             0});
             this.nUDImportGCPWMP94.Name = "nUDImportGCPWMP94";
+            this.toolTip1.SetToolTip(this.nUDImportGCPWMP94, resources.GetString("nUDImportGCPWMP94.ToolTip"));
             this.nUDImportGCPWMP94.Value = global::GrblPlotter.Properties.Settings.Default.importGCPWMP94;
             // 
             // tBImportGCPWMTextP93
@@ -241,6 +248,7 @@
             0,
             0});
             this.nUDImportGCPWMP93.Name = "nUDImportGCPWMP93";
+            this.toolTip1.SetToolTip(this.nUDImportGCPWMP93, resources.GetString("nUDImportGCPWMP93.ToolTip"));
             this.nUDImportGCPWMP93.Value = global::GrblPlotter.Properties.Settings.Default.importGCPWMP93;
             // 
             // BtnAdvancedS
@@ -401,7 +409,7 @@
             65536});
             resources.ApplyResources(this.NudDevicePlotterZP94, "NudDevicePlotterZP94");
             this.NudDevicePlotterZP94.Maximum = new decimal(new int[] {
-            0,
+            1000,
             0,
             0,
             0});
@@ -425,10 +433,15 @@
             65536});
             resources.ApplyResources(this.NudDevicePlotterZP93, "NudDevicePlotterZP93");
             this.NudDevicePlotterZP93.Maximum = new decimal(new int[] {
-            10000,
+            1000,
             0,
             0,
             0});
+            this.NudDevicePlotterZP93.Minimum = new decimal(new int[] {
+            1000,
+            0,
+            0,
+            -2147483648});
             this.NudDevicePlotterZP93.Name = "NudDevicePlotterZP93";
             this.toolTip1.SetToolTip(this.NudDevicePlotterZP93, resources.GetString("NudDevicePlotterZP93.ToolTip"));
             this.NudDevicePlotterZP93.Value = global::GrblPlotter.Properties.Settings.Default.DevicePlotterZP93;
@@ -570,6 +583,16 @@
             this.BtnNoise.UseVisualStyleBackColor = true;
             this.BtnNoise.Click += new System.EventHandler(this.BtnNoise_Click);
             // 
+            // BtnHelp
+            // 
+            this.BtnHelp.BackColor = System.Drawing.Color.SkyBlue;
+            resources.ApplyResources(this.BtnHelp, "BtnHelp");
+            this.BtnHelp.Name = "BtnHelp";
+            this.BtnHelp.Tag = "id=device#plotter";
+            this.toolTip1.SetToolTip(this.BtnHelp, resources.GetString("BtnHelp.ToolTip"));
+            this.BtnHelp.UseVisualStyleBackColor = false;
+            this.BtnHelp.Click += new System.EventHandler(this.BtnHelp_Click);
+            // 
             // CbDepthControl
             // 
             resources.ApplyResources(this.CbDepthControl, "CbDepthControl");
@@ -604,16 +627,6 @@
             this.NudDevicePlotterFeedXY.Value = global::GrblPlotter.Properties.Settings.Default.DevicePlotterSpeed;
             this.NudDevicePlotterFeedXY.ValueChanged += new System.EventHandler(this.NudDevicePlotter_ValueChanged);
             // 
-            // BtnHelp
-            // 
-            this.BtnHelp.BackColor = System.Drawing.Color.SkyBlue;
-            resources.ApplyResources(this.BtnHelp, "BtnHelp");
-            this.BtnHelp.Name = "BtnHelp";
-            this.BtnHelp.Tag = "id=device#plotter";
-            this.toolTip1.SetToolTip(this.BtnHelp, resources.GetString("BtnHelp.ToolTip"));
-            this.BtnHelp.UseVisualStyleBackColor = false;
-            this.BtnHelp.Click += new System.EventHandler(this.BtnHelp_Click);
-            // 
             // BtnSetup
             // 
             resources.ApplyResources(this.BtnSetup, "BtnSetup");
@@ -623,6 +636,11 @@
             // 
             // PanelTranslation
             // 
+            this.PanelTranslation.Controls.Add(this.LblBrushAngle);
+            this.PanelTranslation.Controls.Add(this.LblBrushOffset);
+            this.PanelTranslation.Controls.Add(this.LblBrushEnable);
+            this.PanelTranslation.Controls.Add(this.LblBrushInfo);
+            this.PanelTranslation.Controls.Add(this.LblBrushHeadline);
             this.PanelTranslation.Controls.Add(this.LblSetupPenChangeScriptProbe);
             this.PanelTranslation.Controls.Add(this.LblSetupPenChangeScriptGet);
             this.PanelTranslation.Controls.Add(this.LblSetupPenChangeScriptSelect);
@@ -659,6 +677,31 @@
             this.PanelTranslation.Controls.Add(this.LblSetupHeadline);
             resources.ApplyResources(this.PanelTranslation, "PanelTranslation");
             this.PanelTranslation.Name = "PanelTranslation";
+            // 
+            // LblBrushAngle
+            // 
+            resources.ApplyResources(this.LblBrushAngle, "LblBrushAngle");
+            this.LblBrushAngle.Name = "LblBrushAngle";
+            // 
+            // LblBrushOffset
+            // 
+            resources.ApplyResources(this.LblBrushOffset, "LblBrushOffset");
+            this.LblBrushOffset.Name = "LblBrushOffset";
+            // 
+            // LblBrushEnable
+            // 
+            resources.ApplyResources(this.LblBrushEnable, "LblBrushEnable");
+            this.LblBrushEnable.Name = "LblBrushEnable";
+            // 
+            // LblBrushInfo
+            // 
+            resources.ApplyResources(this.LblBrushInfo, "LblBrushInfo");
+            this.LblBrushInfo.Name = "LblBrushInfo";
+            // 
+            // LblBrushHeadline
+            // 
+            resources.ApplyResources(this.LblBrushHeadline, "LblBrushHeadline");
+            this.LblBrushHeadline.Name = "LblBrushHeadline";
             // 
             // LblSetupPenChangeScriptProbe
             // 
@@ -837,10 +880,18 @@
             this.BtnZProfile.UseVisualStyleBackColor = true;
             this.BtnZProfile.Click += new System.EventHandler(this.BtnZProfile_Click);
             // 
+            // BtnBrush
+            // 
+            resources.ApplyResources(this.BtnBrush, "BtnBrush");
+            this.BtnBrush.Name = "BtnBrush";
+            this.BtnBrush.UseVisualStyleBackColor = true;
+            this.BtnBrush.Click += new System.EventHandler(this.BtnBrush_Click);
+            // 
             // UCDevicePlotter
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.Controls.Add(this.BtnBrush);
             this.Controls.Add(this.BtnZProfile);
             this.Controls.Add(this.BtnHelp);
             this.Controls.Add(this.CbDepthControl);
@@ -968,5 +1019,11 @@
         private System.Windows.Forms.Label LblSetupPenChangeScriptGet;
         private System.Windows.Forms.Label LblSetupPenChangeScriptSelect;
         private System.Windows.Forms.Label LblSetupPenChangeScriptPut;
+        private System.Windows.Forms.Button BtnBrush;
+        private System.Windows.Forms.Label LblBrushAngle;
+        private System.Windows.Forms.Label LblBrushOffset;
+        private System.Windows.Forms.Label LblBrushEnable;
+        private System.Windows.Forms.Label LblBrushInfo;
+        private System.Windows.Forms.Label LblBrushHeadline;
     }
 }

@@ -103,7 +103,7 @@ namespace GrblPlotter.UserControls
             /* go through all tool-list-element tags and switch view */
             _tabDevice = tabDevice;
             _tabPlotterMode = tabPlotterMode;
-            if (log) Logger.Trace("SwitchView  {0}  {1}", tabDevice, tabPlotterMode);
+            if (log) Logger.Trace("SwitchView  Tab:{0}  PlotterMode:{1}", tabDevice, tabPlotterMode);
             if (tabDevice <= 3)   // Laser
             {
                 HeadlineLaser.Visible = (tabDevice == 0);
@@ -246,7 +246,32 @@ namespace GrblPlotter.UserControls
             FillToolListElements();
             //    BtnApplyToolListHighlight();
         }
-        private void TimerBlink_Tick(object sender, EventArgs e)
+        internal void UpdateValuesToolListElements(int device)
+        {
+            ToolProperty tmp = MyControl.GetToolsProperties();
+            Logger.Trace("###### UpdateValuesToolListElements {0}",GetToolPropInfo(tmp, device));
+
+            if (ToolList.toolListArray.Count > 0)
+            {
+                FlpToolList.Visible = false;
+                foreach (Control control in FlpToolList.Controls)
+                {
+                    ((UCToolListElement)control).Update(tmp, device);
+                }
+                FlpToolList.Visible = true;
+            }
+        }
+		private string GetToolPropInfo(ToolProperty tmp, int device)
+		{
+			if (device==0)
+				return string.Format("{0}  {1}","Laser", tmp.Laser.Settings(1));		
+			if (device==1)
+				return string.Format("{0}  {1}","Plotter", tmp.Plotter.Settings(1));
+			if (device==2)
+				return string.Format("{0}  {1}","Router", tmp.Router.Settings(1));
+            return "unknown";
+		}
+        private void TimerBlink_Tick(object sender, EventArgs e)    // timerBlink.Interval = 330;
         {
             if (MyControl.GetSettingWasChanged())
             {
@@ -313,7 +338,7 @@ namespace GrblPlotter.UserControls
 
                 if (!MyControl.ApplyToolList && (MyControl.SelectedDevice == DeviceSelection.Plotter))
                 {
-                    Logger.Trace("#### FillToolListElement set Laser.FinalS = 0");
+                    if (log) Logger.Trace("#### FillToolListElement set Laser.FinalS = 0");
                     processAllElements = true;
                     foreach (Control control in FlpToolList.Controls)
                     {
@@ -355,7 +380,6 @@ namespace GrblPlotter.UserControls
             }
             FlpToolList.Controls.Clear();
             ToolList.Reset();
-            ToolTable.Clear();
 
             /* Get Group properties from already loaded graphic */
             if (XmlMarker.GetGroupCount() > 0)
@@ -481,12 +505,12 @@ namespace GrblPlotter.UserControls
                     else if (dev == DeviceSelection.Router)
                         tmp.GroupWidth = tmp.Router.Diameter;
                 }
-                if (log) Logger.Trace("UpdateToolList name:{0}  width:{1}  d0:{2}  d1:{3}  d2:{4}", tmp.ToolName, tmp.GroupWidth, tmp.Laser.Diameter, tmp.Plotter.Diameter, tmp.Router.Diameter);
+                if (log) Logger.Trace("UpdateToolListClass toolNr:{0}  name:{1}  width:{2}  d0:{3}  d1:{4}  d2:{5}", tmp.ToolNr, tmp.ToolName, tmp.GroupWidth, tmp.Laser.Diameter, tmp.Plotter.Diameter, tmp.Router.Diameter);
                 ToolList.Add(tmp);
             }
             if (renumber)
             {
-                ToolList.ReNumberToolNr();
+                //    ToolList.ReNumberToolNr();
                 FillToolListElements();
             }
             ToolList.WriteXML(); // save as default
@@ -500,7 +524,7 @@ namespace GrblPlotter.UserControls
             if (log) Logger.Trace("BtnSaveToolList_Click");
             if (FlpToolList.Controls.Count < 1)
                 return;
-            UpdateToolListClass(); //UpdateToolListElements();
+            UpdateToolListClass();      //UpdateToolListElements();
             SaveFileDialog sfd = new SaveFileDialog
             {
                 InitialDirectory = Datapath.Tools,
@@ -533,6 +557,7 @@ namespace GrblPlotter.UserControls
                     ToolList.ReadXML(ofd.FileName);
                 else
                 {
+                    ToolTable.Clear();
                     ToolTable.ReadCSV(ofd.FileName);
                     ToolList.GetFromToolTable(ToolTable.toolTableArray);
                 }
@@ -613,7 +638,8 @@ namespace GrblPlotter.UserControls
         private void SortByColor(bool invert)
         {
             ToolList.SortByColor(invert);
-            ToolList.ReNumberToolNr();
+            if (!CbApplyToolList.Checked)
+                ToolList.ReNumberToolNr();
             ToolList.WriteXML(); // save as default
             FillToolListElements();
         }

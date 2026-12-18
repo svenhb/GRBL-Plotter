@@ -172,10 +172,6 @@ Sub-rotina P92</value>
     <value>Atraso em segundos após a aplicação do valor s</value>
     <comment>tt</comment>
   </data>
-  <data name="btnGCPWMUp.Text" xml:space="preserve">
-    <value>Para cima</value>
-    <comment>btn</comment>
-  </data>
   <data name="btnGCPWMUp.ToolTip" xml:space="preserve">
     <value>Mova a caneta para cima, acima do papel</value>
     <comment>tt</comment>
@@ -278,7 +274,7 @@ Sub-rotina P90</value>
     <value>Aplicar Caneta para cima e para baixo</value>
   </data>
   <data name="LblSplitSubFirst.Text" xml:space="preserve">
-    <value>Inserir no início</value>
+    <value>Inserir no início de cada caminho</value>
   </data>
   <data name="LblSplitSubroutine.Text" xml:space="preserve">
     <value>Arquivo</value>
@@ -367,5 +363,30 @@ Sub-rotina P90</value>
   </data>
   <data name="LblSetupPenChangeScriptProbe.Text" xml:space="preserve">
     <value>Script de compensação de comprimento da ferramenta</value>
+  </data>
+  <data name="nUDImportGCPWMP94.ToolTip" xml:space="preserve">
+    <value>Defina o valor de S para a posição inferior.
+Sub-rotina P94</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="nUDImportGCPWMP93.ToolTip" xml:space="preserve">
+    <value>Defina o valor S para a posição superior extrema.
+Sub-rotina P93</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="LblBrushAngle.Text" xml:space="preserve">
+    <value>Ângulo de rotação</value>
+  </data>
+  <data name="LblBrushOffset.Text" xml:space="preserve">
+    <value>Deslocamento em relação ao ponto de pivô</value>
+  </data>
+  <data name="LblBrushEnable.Text" xml:space="preserve">
+    <value>Ativar compensação de arrasto</value>
+  </data>
+  <data name="LblBrushInfo.Text" xml:space="preserve">
+    <value>Considerar o comportamento de arrasto do pincel</value>
+  </data>
+  <data name="LblBrushHeadline.Text" xml:space="preserve">
+    <value>Adicionar compensação de arrasto</value>
   </data>
 </root>

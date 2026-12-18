@@ -278,7 +278,7 @@ Subrutina P90</value>
     <value>Aplicar movimiento de pluma hacia arriba y hacia abajo</value>
   </data>
   <data name="LblSplitSubFirst.Text" xml:space="preserve">
-    <value>Insertar al inicio</value>
+    <value>Insertar al inicio de cada ruta</value>
   </data>
   <data name="LblSplitSubroutine.Text" xml:space="preserve">
     <value>Archivo</value>
@@ -367,5 +367,29 @@ Subrutina P90</value>
   </data>
   <data name="LblSetupPenChangeScriptProbe.Text" xml:space="preserve">
     <value>Script de compensación de longitud de herramienta</value>
+  </data>
+  <data name="nUDImportGCPWMP94.ToolTip" xml:space="preserve">
+    <value>Establecer el valor S para la posición inferior.</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="nUDImportGCPWMP93.ToolTip" xml:space="preserve">
+    <value>Establecer el valor S para la posición superior extrema.
+Subrutina P93</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="LblBrushAngle.Text" xml:space="preserve">
+    <value>Ángulo de giro</value>
+  </data>
+  <data name="LblBrushOffset.Text" xml:space="preserve">
+    <value>Desplazamiento respecto al punto de pivote</value>
+  </data>
+  <data name="LblBrushEnable.Text" xml:space="preserve">
+    <value>Activar la compensación de arrastre</value>
+  </data>
+  <data name="LblBrushInfo.Text" xml:space="preserve">
+    <value>Gestionar el comportamiento de arrastre de un pincel</value>
+  </data>
+  <data name="LblBrushHeadline.Text" xml:space="preserve">
+    <value>Añadir compensación de arrastre</value>
   </data>
 </root>

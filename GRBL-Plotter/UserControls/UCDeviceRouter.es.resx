@@ -221,8 +221,4 @@ Ten en cuenta que la trayectoria se modificará para que la punta de la herramie
     <value>Habilitar pasadas en Z</value>
     <comment>1</comment>
   </data>
-  <data name="BtnZPasses.Text" xml:space="preserve">
-    <value>Pasadas en Z</value>
-    <comment>1</comment>
-  </data>
 </root>

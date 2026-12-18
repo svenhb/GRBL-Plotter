@@ -286,7 +286,7 @@
     <value>应用抬笔-落笔</value>
   </data>
   <data name="LblSplitSubFirst.Text" xml:space="preserve">
-    <value>插入起始位置</value>
+    <value>在每条路径的开头插入</value>
   </data>
   <data name="LblSplitSubroutine.Text" xml:space="preserve">
     <value>文件</value>
@@ -399,5 +399,34 @@
   </data>
   <data name="LblSetupPenChangeScriptProbe.Text" xml:space="preserve">
     <value>脚本：执行刀具长度补偿</value>
+  </data>
+  <data name="nUDImportGCPWMP94.ToolTip" xml:space="preserve">
+    <value>设定远端位置的 S 值。
+子程序 P94</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="nUDImportGCPWMP93.ToolTip" xml:space="preserve">
+    <value>设定远端上方的 S 值。设定远端上方的 S 值。
+子程序 P93</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="LblBrushAngle.Text" xml:space="preserve">
+    <value>旋转角度</value>
+  </data>
+  <data name="LblBrushOffset.Text" xml:space="preserve">
+    <value>相对于枢轴点的偏移量</value>
+  </data>
+  <data name="LblBrushEnable.Text" xml:space="preserve">
+    <value>启用拖拽补偿</value>
+  </data>
+  <data name="LblBrushInfo.Text" xml:space="preserve">
+    <value>考虑画笔的拖拽特性</value>
+  </data>
+  <data name="LblBrushHeadline.Text" xml:space="preserve">
+    <value>添加拖拽补偿</value>
+  </data>
+  <data name="BtnBrush.Text" xml:space="preserve">
+    <value>刷子</value>
+    <comment>b4</comment>
   </data>
 </root>

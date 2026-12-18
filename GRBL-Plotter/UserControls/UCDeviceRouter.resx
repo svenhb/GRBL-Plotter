@@ -302,6 +302,24 @@
   <data name="&gt;&gt;LblSpindleSpeed.ZOrder" xml:space="preserve">
     <value>11</value>
   </data>
+  <data name="label14.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label14.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label14.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 30</value>
+  </data>
+  <data name="label14.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 13</value>
+  </data>
+  <data name="label14.TabIndex" type="System.Int32, mscorlib">
+    <value>53</value>
+  </data>
+  <data name="label14.Text" xml:space="preserve">
+    <value>Set</value>
+  </data>
   <data name="&gt;&gt;label14.Name" xml:space="preserve">
     <value>label14</value>
   </data>
@@ -313,6 +331,24 @@
   </data>
   <data name="&gt;&gt;label14.ZOrder" xml:space="preserve">
     <value>0</value>
+  </data>
+  <data name="LblSpindleMinVal.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblSpindleMinVal.Location" type="System.Drawing.Point, System.Drawing">
+    <value>39, 16</value>
+  </data>
+  <data name="LblSpindleMinVal.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 13</value>
+  </data>
+  <data name="LblSpindleMinVal.TabIndex" type="System.Int32, mscorlib">
+    <value>51</value>
+  </data>
+  <data name="LblSpindleMinVal.Text" xml:space="preserve">
+    <value>?</value>
+  </data>
+  <data name="LblSpindleMinVal.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopRight</value>
   </data>
   <data name="&gt;&gt;LblSpindleMinVal.Name" xml:space="preserve">
     <value>LblSpindleMinVal</value>
@@ -326,6 +362,24 @@
   <data name="&gt;&gt;LblSpindleMinVal.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <data name="LblSpindleMaxVal.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblSpindleMaxVal.Location" type="System.Drawing.Point, System.Drawing">
+    <value>39, 44</value>
+  </data>
+  <data name="LblSpindleMaxVal.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 13</value>
+  </data>
+  <data name="LblSpindleMaxVal.TabIndex" type="System.Int32, mscorlib">
+    <value>52</value>
+  </data>
+  <data name="LblSpindleMaxVal.Text" xml:space="preserve">
+    <value>?</value>
+  </data>
+  <data name="LblSpindleMaxVal.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopRight</value>
+  </data>
   <data name="&gt;&gt;LblSpindleMaxVal.Name" xml:space="preserve">
     <value>LblSpindleMaxVal</value>
   </data>
@@ -337,6 +391,24 @@
   </data>
   <data name="&gt;&gt;LblSpindleMaxVal.ZOrder" xml:space="preserve">
     <value>2</value>
+  </data>
+  <data name="label17.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label17.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label17.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 44</value>
+  </data>
+  <data name="label17.Size" type="System.Drawing.Size, System.Drawing">
+    <value>27, 13</value>
+  </data>
+  <data name="label17.TabIndex" type="System.Int32, mscorlib">
+    <value>50</value>
+  </data>
+  <data name="label17.Text" xml:space="preserve">
+    <value>Max</value>
   </data>
   <data name="&gt;&gt;label17.Name" xml:space="preserve">
     <value>label17</value>
@@ -350,6 +422,24 @@
   <data name="&gt;&gt;label17.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
+  <data name="label18.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label18.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label18.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 16</value>
+  </data>
+  <data name="label18.Size" type="System.Drawing.Size, System.Drawing">
+    <value>24, 13</value>
+  </data>
+  <data name="label18.TabIndex" type="System.Int32, mscorlib">
+    <value>49</value>
+  </data>
+  <data name="label18.Text" xml:space="preserve">
+    <value>Min</value>
+  </data>
   <data name="&gt;&gt;label18.Name" xml:space="preserve">
     <value>label18</value>
   </data>
@@ -361,6 +451,24 @@
   </data>
   <data name="&gt;&gt;label18.ZOrder" xml:space="preserve">
     <value>4</value>
+  </data>
+  <data name="LblSpindleSetVal.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblSpindleSetVal.Location" type="System.Drawing.Point, System.Drawing">
+    <value>39, 30</value>
+  </data>
+  <data name="LblSpindleSetVal.Size" type="System.Drawing.Size, System.Drawing">
+    <value>35, 13</value>
+  </data>
+  <data name="LblSpindleSetVal.TabIndex" type="System.Int32, mscorlib">
+    <value>54</value>
+  </data>
+  <data name="LblSpindleSetVal.Text" xml:space="preserve">
+    <value>?</value>
+  </data>
+  <data name="LblSpindleSetVal.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopRight</value>
   </data>
   <data name="&gt;&gt;LblSpindleSetVal.Name" xml:space="preserve">
     <value>LblSpindleSetVal</value>
@@ -401,114 +509,6 @@
   </data>
   <data name="&gt;&gt;GbSpindleSpeed.ZOrder" xml:space="preserve">
     <value>5</value>
-  </data>
-  <data name="label14.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label14.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label14.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 30</value>
-  </data>
-  <data name="label14.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 13</value>
-  </data>
-  <data name="label14.TabIndex" type="System.Int32, mscorlib">
-    <value>53</value>
-  </data>
-  <data name="label14.Text" xml:space="preserve">
-    <value>Set</value>
-  </data>
-  <data name="LblSpindleMinVal.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblSpindleMinVal.Location" type="System.Drawing.Point, System.Drawing">
-    <value>39, 16</value>
-  </data>
-  <data name="LblSpindleMinVal.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 13</value>
-  </data>
-  <data name="LblSpindleMinVal.TabIndex" type="System.Int32, mscorlib">
-    <value>51</value>
-  </data>
-  <data name="LblSpindleMinVal.Text" xml:space="preserve">
-    <value>?</value>
-  </data>
-  <data name="LblSpindleMinVal.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopRight</value>
-  </data>
-  <data name="LblSpindleMaxVal.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblSpindleMaxVal.Location" type="System.Drawing.Point, System.Drawing">
-    <value>39, 44</value>
-  </data>
-  <data name="LblSpindleMaxVal.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 13</value>
-  </data>
-  <data name="LblSpindleMaxVal.TabIndex" type="System.Int32, mscorlib">
-    <value>52</value>
-  </data>
-  <data name="LblSpindleMaxVal.Text" xml:space="preserve">
-    <value>?</value>
-  </data>
-  <data name="LblSpindleMaxVal.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopRight</value>
-  </data>
-  <data name="label17.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label17.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label17.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 44</value>
-  </data>
-  <data name="label17.Size" type="System.Drawing.Size, System.Drawing">
-    <value>27, 13</value>
-  </data>
-  <data name="label17.TabIndex" type="System.Int32, mscorlib">
-    <value>50</value>
-  </data>
-  <data name="label17.Text" xml:space="preserve">
-    <value>Max</value>
-  </data>
-  <data name="label18.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label18.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="label18.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 16</value>
-  </data>
-  <data name="label18.Size" type="System.Drawing.Size, System.Drawing">
-    <value>24, 13</value>
-  </data>
-  <data name="label18.TabIndex" type="System.Int32, mscorlib">
-    <value>49</value>
-  </data>
-  <data name="label18.Text" xml:space="preserve">
-    <value>Min</value>
-  </data>
-  <data name="LblSpindleSetVal.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblSpindleSetVal.Location" type="System.Drawing.Point, System.Drawing">
-    <value>39, 30</value>
-  </data>
-  <data name="LblSpindleSetVal.Size" type="System.Drawing.Size, System.Drawing">
-    <value>35, 13</value>
-  </data>
-  <data name="LblSpindleSetVal.TabIndex" type="System.Int32, mscorlib">
-    <value>54</value>
-  </data>
-  <data name="LblSpindleSetVal.Text" xml:space="preserve">
-    <value>?</value>
-  </data>
-  <data name="LblSpindleSetVal.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>TopRight</value>
   </data>
   <data name="NudDeviceRouterSpindle.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 51</value>
@@ -631,7 +631,7 @@
     <value>20</value>
   </data>
   <data name="BtnProbing.Location" type="System.Drawing.Point, System.Drawing">
-    <value>193, 92</value>
+    <value>208, 92</value>
   </data>
   <data name="BtnProbing.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 23</value>
@@ -656,7 +656,7 @@
     <value>10</value>
   </data>
   <data name="BtnHeightmap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>193, 115</value>
+    <value>208, 115</value>
   </data>
   <data name="BtnHeightmap.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 23</value>
@@ -680,6 +680,25 @@
   <data name="&gt;&gt;BtnHeightmap.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
+  <data name="LblZPassesInfo.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblZPassesInfo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblZPassesInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>135, 188</value>
+  </data>
+  <data name="LblZPassesInfo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>306, 13</value>
+  </data>
+  <data name="LblZPassesInfo.TabIndex" type="System.Int32, mscorlib">
+    <value>25</value>
+  </data>
+  <data name="LblZPassesInfo.Text" xml:space="preserve">
+    <value>Split final Z depth into several passes with given depth per pass</value>
+    <comment>2</comment>
+  </data>
   <data name="&gt;&gt;LblZPassesInfo.Name" xml:space="preserve">
     <value>LblZPassesInfo</value>
   </data>
@@ -691,6 +710,25 @@
   </data>
   <data name="&gt;&gt;LblZPassesInfo.ZOrder" xml:space="preserve">
     <value>0</value>
+  </data>
+  <data name="LblZPassesStartAtZero.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblZPassesStartAtZero.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblZPassesStartAtZero.Location" type="System.Drawing.Point, System.Drawing">
+    <value>135, 175</value>
+  </data>
+  <data name="LblZPassesStartAtZero.Size" type="System.Drawing.Size, System.Drawing">
+    <value>86, 13</value>
+  </data>
+  <data name="LblZPassesStartAtZero.TabIndex" type="System.Int32, mscorlib">
+    <value>24</value>
+  </data>
+  <data name="LblZPassesStartAtZero.Text" xml:space="preserve">
+    <value>Also include Z=0</value>
+    <comment>1</comment>
   </data>
   <data name="&gt;&gt;LblZPassesStartAtZero.Name" xml:space="preserve">
     <value>LblZPassesStartAtZero</value>
@@ -704,6 +742,25 @@
   <data name="&gt;&gt;LblZPassesStartAtZero.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <data name="LblZPassesDepth.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblZPassesDepth.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblZPassesDepth.Location" type="System.Drawing.Point, System.Drawing">
+    <value>135, 162</value>
+  </data>
+  <data name="LblZPassesDepth.Size" type="System.Drawing.Size, System.Drawing">
+    <value>109, 13</value>
+  </data>
+  <data name="LblZPassesDepth.TabIndex" type="System.Int32, mscorlib">
+    <value>23</value>
+  </data>
+  <data name="LblZPassesDepth.Text" xml:space="preserve">
+    <value>Depth of cut per pass</value>
+    <comment>1</comment>
+  </data>
   <data name="&gt;&gt;LblZPassesDepth.Name" xml:space="preserve">
     <value>LblZPassesDepth</value>
   </data>
@@ -715,6 +772,25 @@
   </data>
   <data name="&gt;&gt;LblZPassesDepth.ZOrder" xml:space="preserve">
     <value>2</value>
+  </data>
+  <data name="LblZPassesEnable.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblZPassesEnable.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblZPassesEnable.Location" type="System.Drawing.Point, System.Drawing">
+    <value>135, 149</value>
+  </data>
+  <data name="LblZPassesEnable.Size" type="System.Drawing.Size, System.Drawing">
+    <value>86, 13</value>
+  </data>
+  <data name="LblZPassesEnable.TabIndex" type="System.Int32, mscorlib">
+    <value>22</value>
+  </data>
+  <data name="LblZPassesEnable.Text" xml:space="preserve">
+    <value>Enable Z passes</value>
+    <comment>1</comment>
   </data>
   <data name="&gt;&gt;LblZPassesEnable.Name" xml:space="preserve">
     <value>LblZPassesEnable</value>
@@ -728,6 +804,22 @@
   <data name="&gt;&gt;LblZPassesEnable.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
+  <data name="LblZPassesHeadline.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblZPassesHeadline.Location" type="System.Drawing.Point, System.Drawing">
+    <value>135, 136</value>
+  </data>
+  <data name="LblZPassesHeadline.Size" type="System.Drawing.Size, System.Drawing">
+    <value>86, 13</value>
+  </data>
+  <data name="LblZPassesHeadline.TabIndex" type="System.Int32, mscorlib">
+    <value>21</value>
+  </data>
+  <data name="LblZPassesHeadline.Text" xml:space="preserve">
+    <value>Enable Z passes</value>
+    <comment>1</comment>
+  </data>
   <data name="&gt;&gt;LblZPassesHeadline.Name" xml:space="preserve">
     <value>LblZPassesHeadline</value>
   </data>
@@ -739,6 +831,24 @@
   </data>
   <data name="&gt;&gt;LblZPassesHeadline.ZOrder" xml:space="preserve">
     <value>4</value>
+  </data>
+  <data name="LblSetup2.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblSetup2.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblSetup2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 181</value>
+  </data>
+  <data name="LblSetup2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>39, 13</value>
+  </data>
+  <data name="LblSetup2.TabIndex" type="System.Int32, mscorlib">
+    <value>20</value>
+  </data>
+  <data name="LblSetup2.Text" xml:space="preserve">
+    <value>Gcode</value>
   </data>
   <data name="&gt;&gt;LblSetup2.Name" xml:space="preserve">
     <value>LblSetup2</value>
@@ -752,6 +862,24 @@
   <data name="&gt;&gt;LblSetup2.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
+  <data name="LblSetup1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblSetup1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblSetup1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>23, 168</value>
+  </data>
+  <data name="LblSetup1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>71, 13</value>
+  </data>
+  <data name="LblSetup1.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
+  </data>
+  <data name="LblSetup1.Text" xml:space="preserve">
+    <value>Tool diameter</value>
+  </data>
   <data name="&gt;&gt;LblSetup1.Name" xml:space="preserve">
     <value>LblSetup1</value>
   </data>
@@ -763,6 +891,21 @@
   </data>
   <data name="&gt;&gt;LblSetup1.ZOrder" xml:space="preserve">
     <value>6</value>
+  </data>
+  <data name="LblSetupHeadline.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblSetupHeadline.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 155</value>
+  </data>
+  <data name="LblSetupHeadline.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 13</value>
+  </data>
+  <data name="LblSetupHeadline.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="LblSetupHeadline.Text" xml:space="preserve">
+    <value>Setup Router</value>
   </data>
   <data name="&gt;&gt;LblSetupHeadline.Name" xml:space="preserve">
     <value>LblSetupHeadline</value>
@@ -776,6 +919,25 @@
   <data name="&gt;&gt;LblSetupHeadline.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
+  <data name="LblDragToolInfo.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblDragToolInfo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblDragToolInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>97, 66</value>
+  </data>
+  <data name="LblDragToolInfo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>376, 26</value>
+  </data>
+  <data name="LblDragToolInfo.TabIndex" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <data name="LblDragToolInfo.Text" xml:space="preserve">
+    <value>Compensate the offset when using a drag knife or brush. 
+Note that the path will be modified to get the tip of the tool on the desired path.</value>
+  </data>
   <data name="&gt;&gt;LblDragToolInfo.Name" xml:space="preserve">
     <value>LblDragToolInfo</value>
   </data>
@@ -787,6 +949,24 @@
   </data>
   <data name="&gt;&gt;LblDragToolInfo.ZOrder" xml:space="preserve">
     <value>8</value>
+  </data>
+  <data name="LblDragToolHeadline.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblDragToolHeadline.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblDragToolHeadline.Location" type="System.Drawing.Point, System.Drawing">
+    <value>97, 50</value>
+  </data>
+  <data name="LblDragToolHeadline.Size" type="System.Drawing.Size, System.Drawing">
+    <value>119, 13</value>
+  </data>
+  <data name="LblDragToolHeadline.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="LblDragToolHeadline.Text" xml:space="preserve">
+    <value>Drag tool compensation</value>
   </data>
   <data name="&gt;&gt;LblDragToolHeadline.Name" xml:space="preserve">
     <value>LblDragToolHeadline</value>
@@ -800,6 +980,24 @@
   <data name="&gt;&gt;LblDragToolHeadline.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
+  <data name="LblDragToolTangentialEnable.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblDragToolTangentialEnable.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblDragToolTangentialEnable.Location" type="System.Drawing.Point, System.Drawing">
+    <value>44, 111</value>
+  </data>
+  <data name="LblDragToolTangentialEnable.Size" type="System.Drawing.Size, System.Drawing">
+    <value>173, 13</value>
+  </data>
+  <data name="LblDragToolTangentialEnable.TabIndex" type="System.Int32, mscorlib">
+    <value>15</value>
+  </data>
+  <data name="LblDragToolTangentialEnable.Text" xml:space="preserve">
+    <value>Use of drag-knife on tangential axis</value>
+  </data>
   <data name="&gt;&gt;LblDragToolTangentialEnable.Name" xml:space="preserve">
     <value>LblDragToolTangentialEnable</value>
   </data>
@@ -811,6 +1009,24 @@
   </data>
   <data name="&gt;&gt;LblDragToolTangentialEnable.ZOrder" xml:space="preserve">
     <value>10</value>
+  </data>
+  <data name="LblDragToolAngle.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblDragToolAngle.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblDragToolAngle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>44, 98</value>
+  </data>
+  <data name="LblDragToolAngle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>67, 13</value>
+  </data>
+  <data name="LblDragToolAngle.TabIndex" type="System.Int32, mscorlib">
+    <value>14</value>
+  </data>
+  <data name="LblDragToolAngle.Text" xml:space="preserve">
+    <value>Swivel angle</value>
   </data>
   <data name="&gt;&gt;LblDragToolAngle.Name" xml:space="preserve">
     <value>LblDragToolAngle</value>
@@ -824,6 +1040,24 @@
   <data name="&gt;&gt;LblDragToolAngle.ZOrder" xml:space="preserve">
     <value>11</value>
   </data>
+  <data name="LblDragToolPercent.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblDragToolPercent.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblDragToolPercent.Location" type="System.Drawing.Point, System.Drawing">
+    <value>44, 88</value>
+  </data>
+  <data name="LblDragToolPercent.Size" type="System.Drawing.Size, System.Drawing">
+    <value>126, 13</value>
+  </data>
+  <data name="LblDragToolPercent.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
+  </data>
+  <data name="LblDragToolPercent.Text" xml:space="preserve">
+    <value>Offset in % from Z-deepth</value>
+  </data>
   <data name="&gt;&gt;LblDragToolPercent.Name" xml:space="preserve">
     <value>LblDragToolPercent</value>
   </data>
@@ -835,6 +1069,24 @@
   </data>
   <data name="&gt;&gt;LblDragToolPercent.ZOrder" xml:space="preserve">
     <value>12</value>
+  </data>
+  <data name="LblDragToolPercentEnable.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblDragToolPercentEnable.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblDragToolPercentEnable.Location" type="System.Drawing.Point, System.Drawing">
+    <value>44, 75</value>
+  </data>
+  <data name="LblDragToolPercentEnable.Size" type="System.Drawing.Size, System.Drawing">
+    <value>124, 13</value>
+  </data>
+  <data name="LblDragToolPercentEnable.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="LblDragToolPercentEnable.Text" xml:space="preserve">
+    <value>Enable offset in % from Z</value>
   </data>
   <data name="&gt;&gt;LblDragToolPercentEnable.Name" xml:space="preserve">
     <value>LblDragToolPercentEnable</value>
@@ -848,6 +1100,24 @@
   <data name="&gt;&gt;LblDragToolPercentEnable.ZOrder" xml:space="preserve">
     <value>13</value>
   </data>
+  <data name="LblDragToolLength.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblDragToolLength.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblDragToolLength.Location" type="System.Drawing.Point, System.Drawing">
+    <value>44, 63</value>
+  </data>
+  <data name="LblDragToolLength.Size" type="System.Drawing.Size, System.Drawing">
+    <value>91, 13</value>
+  </data>
+  <data name="LblDragToolLength.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="LblDragToolLength.Text" xml:space="preserve">
+    <value>Offset from center</value>
+  </data>
   <data name="&gt;&gt;LblDragToolLength.Name" xml:space="preserve">
     <value>LblDragToolLength</value>
   </data>
@@ -859,6 +1129,21 @@
   </data>
   <data name="&gt;&gt;LblDragToolLength.ZOrder" xml:space="preserve">
     <value>14</value>
+  </data>
+  <data name="LblDragToolEnable.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblDragToolEnable.Location" type="System.Drawing.Point, System.Drawing">
+    <value>44, 50</value>
+  </data>
+  <data name="LblDragToolEnable.Size" type="System.Drawing.Size, System.Drawing">
+    <value>87, 13</value>
+  </data>
+  <data name="LblDragToolEnable.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="LblDragToolEnable.Text" xml:space="preserve">
+    <value>Enable drag tool </value>
   </data>
   <data name="&gt;&gt;LblDragToolEnable.Name" xml:space="preserve">
     <value>LblDragToolEnable</value>
@@ -872,6 +1157,24 @@
   <data name="&gt;&gt;LblDragToolEnable.ZOrder" xml:space="preserve">
     <value>15</value>
   </data>
+  <data name="LblTangentialInfo.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblTangentialInfo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblTangentialInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>44, 24</value>
+  </data>
+  <data name="LblTangentialInfo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>287, 13</value>
+  </data>
+  <data name="LblTangentialInfo.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="LblTangentialInfo.Text" xml:space="preserve">
+    <value>Add GCode commands for a tangential axis, e.g. for a knife.</value>
+  </data>
   <data name="&gt;&gt;LblTangentialInfo.Name" xml:space="preserve">
     <value>LblTangentialInfo</value>
   </data>
@@ -883,6 +1186,24 @@
   </data>
   <data name="&gt;&gt;LblTangentialInfo.ZOrder" xml:space="preserve">
     <value>16</value>
+  </data>
+  <data name="LblTangentialHeadline.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblTangentialHeadline.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblTangentialHeadline.Location" type="System.Drawing.Point, System.Drawing">
+    <value>44, 6</value>
+  </data>
+  <data name="LblTangentialHeadline.Size" type="System.Drawing.Size, System.Drawing">
+    <value>162, 13</value>
+  </data>
+  <data name="LblTangentialHeadline.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="LblTangentialHeadline.Text" xml:space="preserve">
+    <value>Create tangential axis commands</value>
   </data>
   <data name="&gt;&gt;LblTangentialHeadline.Name" xml:space="preserve">
     <value>LblTangentialHeadline</value>
@@ -896,6 +1217,24 @@
   <data name="&gt;&gt;LblTangentialHeadline.ZOrder" xml:space="preserve">
     <value>17</value>
   </data>
+  <data name="LblTangentialPathShortening.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblTangentialPathShortening.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblTangentialPathShortening.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 102</value>
+  </data>
+  <data name="LblTangentialPathShortening.Size" type="System.Drawing.Size, System.Drawing">
+    <value>95, 13</value>
+  </data>
+  <data name="LblTangentialPathShortening.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="LblTangentialPathShortening.Text" xml:space="preserve">
+    <value>Path shortening by</value>
+  </data>
   <data name="&gt;&gt;LblTangentialPathShortening.Name" xml:space="preserve">
     <value>LblTangentialPathShortening</value>
   </data>
@@ -907,6 +1246,24 @@
   </data>
   <data name="&gt;&gt;LblTangentialPathShortening.ZOrder" xml:space="preserve">
     <value>18</value>
+  </data>
+  <data name="LblTangentialPathShorteningEnable.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblTangentialPathShorteningEnable.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblTangentialPathShorteningEnable.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 89</value>
+  </data>
+  <data name="LblTangentialPathShorteningEnable.Size" type="System.Drawing.Size, System.Drawing">
+    <value>116, 13</value>
+  </data>
+  <data name="LblTangentialPathShorteningEnable.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="LblTangentialPathShorteningEnable.Text" xml:space="preserve">
+    <value>Enable path shortening</value>
   </data>
   <data name="&gt;&gt;LblTangentialPathShorteningEnable.Name" xml:space="preserve">
     <value>LblTangentialPathShorteningEnable</value>
@@ -920,6 +1277,24 @@
   <data name="&gt;&gt;LblTangentialPathShorteningEnable.ZOrder" xml:space="preserve">
     <value>19</value>
   </data>
+  <data name="LblTangentialLimitAngle.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblTangentialLimitAngle.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblTangentialLimitAngle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 76</value>
+  </data>
+  <data name="LblTangentialLimitAngle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>154, 13</value>
+  </data>
+  <data name="LblTangentialLimitAngle.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="LblTangentialLimitAngle.Text" xml:space="preserve">
+    <value>Limit tool angle to &gt;= 0°, &lt; 360°</value>
+  </data>
   <data name="&gt;&gt;LblTangentialLimitAngle.Name" xml:space="preserve">
     <value>LblTangentialLimitAngle</value>
   </data>
@@ -931,6 +1306,24 @@
   </data>
   <data name="&gt;&gt;LblTangentialLimitAngle.ZOrder" xml:space="preserve">
     <value>20</value>
+  </data>
+  <data name="LblTangentialUnitsPerTurn.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblTangentialUnitsPerTurn.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblTangentialUnitsPerTurn.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 61</value>
+  </data>
+  <data name="LblTangentialUnitsPerTurn.Size" type="System.Drawing.Size, System.Drawing">
+    <value>86, 13</value>
+  </data>
+  <data name="LblTangentialUnitsPerTurn.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="LblTangentialUnitsPerTurn.Text" xml:space="preserve">
+    <value>Units per full turn</value>
   </data>
   <data name="&gt;&gt;LblTangentialUnitsPerTurn.Name" xml:space="preserve">
     <value>LblTangentialUnitsPerTurn</value>
@@ -944,6 +1337,24 @@
   <data name="&gt;&gt;LblTangentialUnitsPerTurn.ZOrder" xml:space="preserve">
     <value>21</value>
   </data>
+  <data name="LblTangentialDeviAngle.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblTangentialDeviAngle.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblTangentialDeviAngle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 48</value>
+  </data>
+  <data name="LblTangentialDeviAngle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>166, 13</value>
+  </data>
+  <data name="LblTangentialDeviAngle.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="LblTangentialDeviAngle.Text" xml:space="preserve">
+    <value>Correct start angle if deviation is &gt;</value>
+  </data>
   <data name="&gt;&gt;LblTangentialDeviAngle.Name" xml:space="preserve">
     <value>LblTangentialDeviAngle</value>
   </data>
@@ -955,6 +1366,24 @@
   </data>
   <data name="&gt;&gt;LblTangentialDeviAngle.ZOrder" xml:space="preserve">
     <value>22</value>
+  </data>
+  <data name="LblTangentialSwivelAngle.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblTangentialSwivelAngle.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblTangentialSwivelAngle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 34</value>
+  </data>
+  <data name="LblTangentialSwivelAngle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>67, 13</value>
+  </data>
+  <data name="LblTangentialSwivelAngle.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="LblTangentialSwivelAngle.Text" xml:space="preserve">
+    <value>Swivel angle</value>
   </data>
   <data name="&gt;&gt;LblTangentialSwivelAngle.Name" xml:space="preserve">
     <value>LblTangentialSwivelAngle</value>
@@ -968,6 +1397,24 @@
   <data name="&gt;&gt;LblTangentialSwivelAngle.ZOrder" xml:space="preserve">
     <value>23</value>
   </data>
+  <data name="LblTangentialAxisName.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblTangentialAxisName.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LblTangentialAxisName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 21</value>
+  </data>
+  <data name="LblTangentialAxisName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>55, 13</value>
+  </data>
+  <data name="LblTangentialAxisName.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="LblTangentialAxisName.Text" xml:space="preserve">
+    <value>Axis name</value>
+  </data>
   <data name="&gt;&gt;LblTangentialAxisName.Name" xml:space="preserve">
     <value>LblTangentialAxisName</value>
   </data>
@@ -979,6 +1426,21 @@
   </data>
   <data name="&gt;&gt;LblTangentialAxisName.ZOrder" xml:space="preserve">
     <value>24</value>
+  </data>
+  <data name="LblTangentialEnable.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LblTangentialEnable.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 6</value>
+  </data>
+  <data name="LblTangentialEnable.Size" type="System.Drawing.Size, System.Drawing">
+    <value>110, 13</value>
+  </data>
+  <data name="LblTangentialEnable.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="LblTangentialEnable.Text" xml:space="preserve">
+    <value>Enable tangential axis</value>
   </data>
   <data name="&gt;&gt;LblTangentialEnable.Name" xml:space="preserve">
     <value>LblTangentialEnable</value>
@@ -1016,473 +1478,11 @@
   <data name="&gt;&gt;PanelTranslation.ZOrder" xml:space="preserve">
     <value>8</value>
   </data>
-  <data name="LblZPassesInfo.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblZPassesInfo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblZPassesInfo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>135, 188</value>
-  </data>
-  <data name="LblZPassesInfo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>306, 13</value>
-  </data>
-  <data name="LblZPassesInfo.TabIndex" type="System.Int32, mscorlib">
-    <value>25</value>
-  </data>
-  <data name="LblZPassesInfo.Text" xml:space="preserve">
-    <value>Split final Z depth into several passes with given depth per pass</value>
-    <comment>2</comment>
-  </data>
-  <data name="LblZPassesStartAtZero.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblZPassesStartAtZero.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblZPassesStartAtZero.Location" type="System.Drawing.Point, System.Drawing">
-    <value>135, 175</value>
-  </data>
-  <data name="LblZPassesStartAtZero.Size" type="System.Drawing.Size, System.Drawing">
-    <value>86, 13</value>
-  </data>
-  <data name="LblZPassesStartAtZero.TabIndex" type="System.Int32, mscorlib">
-    <value>24</value>
-  </data>
-  <data name="LblZPassesStartAtZero.Text" xml:space="preserve">
-    <value>Also include Z=0</value>
-    <comment>1</comment>
-  </data>
-  <data name="LblZPassesDepth.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblZPassesDepth.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblZPassesDepth.Location" type="System.Drawing.Point, System.Drawing">
-    <value>135, 162</value>
-  </data>
-  <data name="LblZPassesDepth.Size" type="System.Drawing.Size, System.Drawing">
-    <value>109, 13</value>
-  </data>
-  <data name="LblZPassesDepth.TabIndex" type="System.Int32, mscorlib">
-    <value>23</value>
-  </data>
-  <data name="LblZPassesDepth.Text" xml:space="preserve">
-    <value>Depth of cut per pass</value>
-    <comment>1</comment>
-  </data>
-  <data name="LblZPassesEnable.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblZPassesEnable.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblZPassesEnable.Location" type="System.Drawing.Point, System.Drawing">
-    <value>135, 149</value>
-  </data>
-  <data name="LblZPassesEnable.Size" type="System.Drawing.Size, System.Drawing">
-    <value>86, 13</value>
-  </data>
-  <data name="LblZPassesEnable.TabIndex" type="System.Int32, mscorlib">
-    <value>22</value>
-  </data>
-  <data name="LblZPassesEnable.Text" xml:space="preserve">
-    <value>Enable Z passes</value>
-    <comment>1</comment>
-  </data>
-  <data name="LblZPassesHeadline.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblZPassesHeadline.Location" type="System.Drawing.Point, System.Drawing">
-    <value>135, 136</value>
-  </data>
-  <data name="LblZPassesHeadline.Size" type="System.Drawing.Size, System.Drawing">
-    <value>86, 13</value>
-  </data>
-  <data name="LblZPassesHeadline.TabIndex" type="System.Int32, mscorlib">
-    <value>21</value>
-  </data>
-  <data name="LblZPassesHeadline.Text" xml:space="preserve">
-    <value>Enable Z passes</value>
-    <comment>1</comment>
-  </data>
-  <data name="LblSetup2.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblSetup2.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblSetup2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>21, 181</value>
-  </data>
-  <data name="LblSetup2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>39, 13</value>
-  </data>
-  <data name="LblSetup2.TabIndex" type="System.Int32, mscorlib">
-    <value>20</value>
-  </data>
-  <data name="LblSetup2.Text" xml:space="preserve">
-    <value>Gcode</value>
-  </data>
-  <data name="LblSetup1.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblSetup1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblSetup1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 168</value>
-  </data>
-  <data name="LblSetup1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>71, 13</value>
-  </data>
-  <data name="LblSetup1.TabIndex" type="System.Int32, mscorlib">
-    <value>19</value>
-  </data>
-  <data name="LblSetup1.Text" xml:space="preserve">
-    <value>Tool diameter</value>
-  </data>
-  <data name="LblSetupHeadline.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblSetupHeadline.Location" type="System.Drawing.Point, System.Drawing">
-    <value>21, 155</value>
-  </data>
-  <data name="LblSetupHeadline.Size" type="System.Drawing.Size, System.Drawing">
-    <value>70, 13</value>
-  </data>
-  <data name="LblSetupHeadline.TabIndex" type="System.Int32, mscorlib">
-    <value>18</value>
-  </data>
-  <data name="LblSetupHeadline.Text" xml:space="preserve">
-    <value>Setup Router</value>
-  </data>
-  <data name="LblDragToolInfo.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblDragToolInfo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblDragToolInfo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>97, 66</value>
-  </data>
-  <data name="LblDragToolInfo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>376, 26</value>
-  </data>
-  <data name="LblDragToolInfo.TabIndex" type="System.Int32, mscorlib">
-    <value>17</value>
-  </data>
-  <data name="LblDragToolInfo.Text" xml:space="preserve">
-    <value>Compensate the offset when using a drag knife or brush. 
-Note that the path will be modified to get the tip of the tool on the desired path.</value>
-  </data>
-  <data name="LblDragToolHeadline.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblDragToolHeadline.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblDragToolHeadline.Location" type="System.Drawing.Point, System.Drawing">
-    <value>97, 50</value>
-  </data>
-  <data name="LblDragToolHeadline.Size" type="System.Drawing.Size, System.Drawing">
-    <value>119, 13</value>
-  </data>
-  <data name="LblDragToolHeadline.TabIndex" type="System.Int32, mscorlib">
-    <value>16</value>
-  </data>
-  <data name="LblDragToolHeadline.Text" xml:space="preserve">
-    <value>Drag tool compensation</value>
-  </data>
-  <data name="LblDragToolTangentialEnable.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblDragToolTangentialEnable.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblDragToolTangentialEnable.Location" type="System.Drawing.Point, System.Drawing">
-    <value>44, 111</value>
-  </data>
-  <data name="LblDragToolTangentialEnable.Size" type="System.Drawing.Size, System.Drawing">
-    <value>173, 13</value>
-  </data>
-  <data name="LblDragToolTangentialEnable.TabIndex" type="System.Int32, mscorlib">
-    <value>15</value>
-  </data>
-  <data name="LblDragToolTangentialEnable.Text" xml:space="preserve">
-    <value>Use of drag-knife on tangential axis</value>
-  </data>
-  <data name="LblDragToolAngle.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblDragToolAngle.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblDragToolAngle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>44, 98</value>
-  </data>
-  <data name="LblDragToolAngle.Size" type="System.Drawing.Size, System.Drawing">
-    <value>67, 13</value>
-  </data>
-  <data name="LblDragToolAngle.TabIndex" type="System.Int32, mscorlib">
-    <value>14</value>
-  </data>
-  <data name="LblDragToolAngle.Text" xml:space="preserve">
-    <value>Swivel angle</value>
-  </data>
-  <data name="LblDragToolPercent.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblDragToolPercent.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblDragToolPercent.Location" type="System.Drawing.Point, System.Drawing">
-    <value>44, 88</value>
-  </data>
-  <data name="LblDragToolPercent.Size" type="System.Drawing.Size, System.Drawing">
-    <value>126, 13</value>
-  </data>
-  <data name="LblDragToolPercent.TabIndex" type="System.Int32, mscorlib">
-    <value>13</value>
-  </data>
-  <data name="LblDragToolPercent.Text" xml:space="preserve">
-    <value>Offset in % from Z-deepth</value>
-  </data>
-  <data name="LblDragToolPercentEnable.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblDragToolPercentEnable.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblDragToolPercentEnable.Location" type="System.Drawing.Point, System.Drawing">
-    <value>44, 75</value>
-  </data>
-  <data name="LblDragToolPercentEnable.Size" type="System.Drawing.Size, System.Drawing">
-    <value>124, 13</value>
-  </data>
-  <data name="LblDragToolPercentEnable.TabIndex" type="System.Int32, mscorlib">
-    <value>12</value>
-  </data>
-  <data name="LblDragToolPercentEnable.Text" xml:space="preserve">
-    <value>Enable offset in % from Z</value>
-  </data>
-  <data name="LblDragToolLength.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblDragToolLength.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblDragToolLength.Location" type="System.Drawing.Point, System.Drawing">
-    <value>44, 63</value>
-  </data>
-  <data name="LblDragToolLength.Size" type="System.Drawing.Size, System.Drawing">
-    <value>91, 13</value>
-  </data>
-  <data name="LblDragToolLength.TabIndex" type="System.Int32, mscorlib">
-    <value>11</value>
-  </data>
-  <data name="LblDragToolLength.Text" xml:space="preserve">
-    <value>Offset from center</value>
-  </data>
-  <data name="LblDragToolEnable.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblDragToolEnable.Location" type="System.Drawing.Point, System.Drawing">
-    <value>44, 50</value>
-  </data>
-  <data name="LblDragToolEnable.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 13</value>
-  </data>
-  <data name="LblDragToolEnable.TabIndex" type="System.Int32, mscorlib">
-    <value>10</value>
-  </data>
-  <data name="LblDragToolEnable.Text" xml:space="preserve">
-    <value>Enable drag tool </value>
-  </data>
-  <data name="LblTangentialInfo.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblTangentialInfo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblTangentialInfo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>44, 24</value>
-  </data>
-  <data name="LblTangentialInfo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>287, 13</value>
-  </data>
-  <data name="LblTangentialInfo.TabIndex" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="LblTangentialInfo.Text" xml:space="preserve">
-    <value>Add GCode commands for a tangential axis, e.g. for a knife.</value>
-  </data>
-  <data name="LblTangentialHeadline.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblTangentialHeadline.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblTangentialHeadline.Location" type="System.Drawing.Point, System.Drawing">
-    <value>44, 6</value>
-  </data>
-  <data name="LblTangentialHeadline.Size" type="System.Drawing.Size, System.Drawing">
-    <value>162, 13</value>
-  </data>
-  <data name="LblTangentialHeadline.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="LblTangentialHeadline.Text" xml:space="preserve">
-    <value>Create tangential axis commands</value>
-  </data>
-  <data name="LblTangentialPathShortening.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblTangentialPathShortening.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblTangentialPathShortening.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 102</value>
-  </data>
-  <data name="LblTangentialPathShortening.Size" type="System.Drawing.Size, System.Drawing">
-    <value>95, 13</value>
-  </data>
-  <data name="LblTangentialPathShortening.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
-  </data>
-  <data name="LblTangentialPathShortening.Text" xml:space="preserve">
-    <value>Path shortening by</value>
-  </data>
-  <data name="LblTangentialPathShorteningEnable.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblTangentialPathShorteningEnable.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblTangentialPathShorteningEnable.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 89</value>
-  </data>
-  <data name="LblTangentialPathShorteningEnable.Size" type="System.Drawing.Size, System.Drawing">
-    <value>116, 13</value>
-  </data>
-  <data name="LblTangentialPathShorteningEnable.TabIndex" type="System.Int32, mscorlib">
-    <value>6</value>
-  </data>
-  <data name="LblTangentialPathShorteningEnable.Text" xml:space="preserve">
-    <value>Enable path shortening</value>
-  </data>
-  <data name="LblTangentialLimitAngle.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblTangentialLimitAngle.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblTangentialLimitAngle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 76</value>
-  </data>
-  <data name="LblTangentialLimitAngle.Size" type="System.Drawing.Size, System.Drawing">
-    <value>154, 13</value>
-  </data>
-  <data name="LblTangentialLimitAngle.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
-  </data>
-  <data name="LblTangentialLimitAngle.Text" xml:space="preserve">
-    <value>Limit tool angle to &gt;= 0°, &lt; 360°</value>
-  </data>
-  <data name="LblTangentialUnitsPerTurn.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblTangentialUnitsPerTurn.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblTangentialUnitsPerTurn.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 61</value>
-  </data>
-  <data name="LblTangentialUnitsPerTurn.Size" type="System.Drawing.Size, System.Drawing">
-    <value>86, 13</value>
-  </data>
-  <data name="LblTangentialUnitsPerTurn.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
-  </data>
-  <data name="LblTangentialUnitsPerTurn.Text" xml:space="preserve">
-    <value>Units per full turn</value>
-  </data>
-  <data name="LblTangentialDeviAngle.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblTangentialDeviAngle.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblTangentialDeviAngle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 48</value>
-  </data>
-  <data name="LblTangentialDeviAngle.Size" type="System.Drawing.Size, System.Drawing">
-    <value>166, 13</value>
-  </data>
-  <data name="LblTangentialDeviAngle.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="LblTangentialDeviAngle.Text" xml:space="preserve">
-    <value>Correct start angle if deviation is &gt;</value>
-  </data>
-  <data name="LblTangentialSwivelAngle.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblTangentialSwivelAngle.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblTangentialSwivelAngle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 34</value>
-  </data>
-  <data name="LblTangentialSwivelAngle.Size" type="System.Drawing.Size, System.Drawing">
-    <value>67, 13</value>
-  </data>
-  <data name="LblTangentialSwivelAngle.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
-  <data name="LblTangentialSwivelAngle.Text" xml:space="preserve">
-    <value>Swivel angle</value>
-  </data>
-  <data name="LblTangentialAxisName.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblTangentialAxisName.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblTangentialAxisName.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 21</value>
-  </data>
-  <data name="LblTangentialAxisName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>55, 13</value>
-  </data>
-  <data name="LblTangentialAxisName.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="LblTangentialAxisName.Text" xml:space="preserve">
-    <value>Axis name</value>
-  </data>
-  <data name="LblTangentialEnable.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblTangentialEnable.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 6</value>
-  </data>
-  <data name="LblTangentialEnable.Size" type="System.Drawing.Size, System.Drawing">
-    <value>110, 13</value>
-  </data>
-  <data name="LblTangentialEnable.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="LblTangentialEnable.Text" xml:space="preserve">
-    <value>Enable tangential axis</value>
-  </data>
   <data name="BtnTangential.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="BtnTangential.Location" type="System.Drawing.Point, System.Drawing">
-    <value>193, 23</value>
+    <value>208, 23</value>
   </data>
   <data name="BtnTangential.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 23</value>
@@ -1510,7 +1510,7 @@ Note that the path will be modified to get the tip of the tool on the desired pa
     <value>NoControl</value>
   </data>
   <data name="BtnDragTool.Location" type="System.Drawing.Point, System.Drawing">
-    <value>193, 46</value>
+    <value>208, 46</value>
   </data>
   <data name="BtnDragTool.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 23</value>
@@ -1565,7 +1565,7 @@ Note that the path will be modified to get the tip of the tool on the desired pa
     <value>NoControl</value>
   </data>
   <data name="BtnZPasses.Location" type="System.Drawing.Point, System.Drawing">
-    <value>193, 69</value>
+    <value>208, 69</value>
   </data>
   <data name="BtnZPasses.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 23</value>
@@ -1575,7 +1575,7 @@ Note that the path will be modified to get the tip of the tool on the desired pa
   </data>
   <data name="BtnZPasses.Text" xml:space="preserve">
     <value>Z passes</value>
-    <comment>1</comment>
+    <comment>btn5</comment>
   </data>
   <data name="&gt;&gt;BtnZPasses.Name" xml:space="preserve">
     <value>BtnZPasses</value>

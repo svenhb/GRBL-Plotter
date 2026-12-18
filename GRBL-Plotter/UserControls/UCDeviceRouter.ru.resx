@@ -221,8 +221,4 @@
     <value>Включить проходы по Z</value>
     <comment>1</comment>
   </data>
-  <data name="BtnZPasses.Text" xml:space="preserve">
-    <value>Проходы по Z</value>
-    <comment>1</comment>
-  </data>
 </root>

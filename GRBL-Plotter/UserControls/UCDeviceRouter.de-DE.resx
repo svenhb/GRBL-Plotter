@@ -221,8 +221,4 @@ Beachten Sie, dass der Pfad angepasst wird, damit die Werkzeugspitze auf dem gew
     <value>Z-Durchgänge aktivieren</value>
     <comment>1</comment>
   </data>
-  <data name="BtnZPasses.Text" xml:space="preserve">
-    <value>Z-Durchgänge</value>
-    <comment>1</comment>
-  </data>
 </root>

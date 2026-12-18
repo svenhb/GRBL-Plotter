@@ -133,10 +133,6 @@
     <value>Positionen für „Ganz oben“ und „Rühren“ festlegen</value>
     <comment>tt</comment>
   </data>
-  <data name="btnGCPWMZero.Text" xml:space="preserve">
-    <value>Nullpunkt</value>
-    <comment>btn</comment>
-  </data>
   <data name="btnGCPWMZero.ToolTip" xml:space="preserve">
     <value>Stift nach unten bewegen, Stift berührt Papier</value>
     <comment>tt</comment>
@@ -151,10 +147,6 @@ Subroutine P91</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
     <value>Delay</value>
-  </data>
-  <data name="btnGCPWMDown.Text" xml:space="preserve">
-    <value>Abwärts</value>
-    <comment>btns3</comment>
   </data>
   <data name="btnGCPWMDown.ToolTip" xml:space="preserve">
     <value>Stift nach unten bewegen, um ihn auf das Papier zu drücken</value>
@@ -171,10 +163,6 @@ Subroutine P92</value>
   <data name="nUDImportGCDlyUp.ToolTip" xml:space="preserve">
     <value>Verzögerung in Sekunden nach Anwendung des s-Wertes</value>
     <comment>tt</comment>
-  </data>
-  <data name="btnGCPWMUp.Text" xml:space="preserve">
-    <value>Nach oben</value>
-    <comment>btn</comment>
   </data>
   <data name="nUDImportGCPWMUp.ToolTip" xml:space="preserve">
     <value>Setze den S-Wert für die obere Position.
@@ -274,7 +262,7 @@ Subroutine P90</value>
     <value>Stift-Auf/Ab anwenden</value>
   </data>
   <data name="LblSplitSubFirst.Text" xml:space="preserve">
-    <value>Am Anfang einfügen</value>
+    <value>Am Anfang jedes Pfads einfügen</value>
   </data>
   <data name="LblSplitSubroutine.Text" xml:space="preserve">
     <value>Datei</value>
@@ -367,5 +355,30 @@ Subroutine P90</value>
   </data>
   <data name="LblSetupPenChangeScriptProbe.Text" xml:space="preserve">
     <value>Skript: Werkzeuglängenkorrektur</value>
+  </data>
+  <data name="nUDImportGCPWMP94.ToolTip" xml:space="preserve">
+    <value>S-Wert für „weit unten“ festlegen.
+Unterprogramm P94</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="nUDImportGCPWMP93.ToolTip" xml:space="preserve">
+    <value>S-Wert für „weit oben“ einstellen.
+Unterprogramm P93</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="LblBrushAngle.Text" xml:space="preserve">
+    <value>Schwenkwinkel</value>
+  </data>
+  <data name="LblBrushOffset.Text" xml:space="preserve">
+    <value>Versatz zum Drehpunkt</value>
+  </data>
+  <data name="LblBrushEnable.Text" xml:space="preserve">
+    <value>Schlepp-Kompensation aktivieren</value>
+  </data>
+  <data name="LblBrushInfo.Text" xml:space="preserve">
+    <value>Schleppverhalten eines Pinsels berücksichtigen</value>
+  </data>
+  <data name="LblBrushHeadline.Text" xml:space="preserve">
+    <value>Schlepp-Kompensation hinzufügen</value>
   </data>
 </root>

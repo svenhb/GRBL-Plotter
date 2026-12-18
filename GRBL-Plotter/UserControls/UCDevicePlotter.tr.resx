@@ -278,7 +278,7 @@ Alt program P90</value>
     <value>Kalem yukarı - aşağı uygula</value>
   </data>
   <data name="LblSplitSubFirst.Text" xml:space="preserve">
-    <value>Başlangıçta ekle</value>
+    <value>Her yolun başına ekleyin</value>
   </data>
   <data name="LblSplitSubroutine.Text" xml:space="preserve">
     <value>Dosya</value>
@@ -367,5 +367,30 @@ Alt program P90</value>
   </data>
   <data name="LblSetupPenChangeScriptProbe.Text" xml:space="preserve">
     <value>Takım boyu telafisi betiği</value>
+  </data>
+  <data name="nUDImportGCPWMP94.ToolTip" xml:space="preserve">
+    <value>S değerini alt seviye için ayarlayın.
+P94 alt programı</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="nUDImportGCPWMP93.ToolTip" xml:space="preserve">
+    <value>Çok yukarı konum için S değerini ayarlayın.
+P93 alt programı</value>
+    <comment>tt1</comment>
+  </data>
+  <data name="LblBrushAngle.Text" xml:space="preserve">
+    <value>Dönme açısı</value>
+  </data>
+  <data name="LblBrushOffset.Text" xml:space="preserve">
+    <value>Pivot noktasından sapma</value>
+  </data>
+  <data name="LblBrushEnable.Text" xml:space="preserve">
+    <value>Sürükleme telafisini etkinleştir</value>
+  </data>
+  <data name="LblBrushInfo.Text" xml:space="preserve">
+    <value>Fırçanın sürükleme davranışını dikkate al</value>
+  </data>
+  <data name="LblBrushHeadline.Text" xml:space="preserve">
+    <value>Sürükleme telafisi ekle</value>
   </data>
 </root>

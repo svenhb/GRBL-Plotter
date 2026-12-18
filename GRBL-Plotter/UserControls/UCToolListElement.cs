@@ -35,6 +35,7 @@ namespace GrblPlotter.UserControls
         private readonly float DpiScaling;
         private int visibleTab = 0;
         private bool controlEnabled = true;
+
         public int Id { get; set; }
         internal ToolProperty toolProp = new ToolProperty();
         internal DeviceToolProperties[] device = { new DeviceToolProperties(), new DeviceToolProperties(), new DeviceToolProperties() };
@@ -117,6 +118,46 @@ namespace GrblPlotter.UserControls
             this.nudRouterFeedZ.ContextMenu = contextMenu;
             this.nudRouterZPD.ContextMenu = contextMenu;
         }
+        internal void Update(ToolProperty tools, int dev)
+        {
+            if (dev == 0)
+            {
+                SetNud(nudLaserDiameter, (decimal)(toolProp.Laser.Diameter = tools.Laser.Diameter));
+                SetNud(nudLaserFeedXY, (decimal)(toolProp.Laser.FeedXY = tools.Laser.FeedXY));
+                SetNud(nudLaserPower, (decimal)(toolProp.Laser.FinalS = tools.Laser.FinalS));
+                SetNud(nudLaserPasses, (decimal)(toolProp.Laser.Passes = tools.Laser.Passes));
+                cbLaserM3.Checked = toolProp.Laser.UseM3 = tools.Laser.UseM3;
+                cbLaserAir.Checked = toolProp.Laser.UseAir = tools.Laser.UseAir;
+                toolProp.Laser.FeedZ = tools.Laser.FeedZ;
+                toolProp.Laser.SaveS = tools.Laser.SaveS;
+                toolProp.Laser.SaveZ = tools.Laser.SaveZ;
+                toolProp.Laser.FinalZ = tools.Laser.FinalZ;
+            }
+            else if (dev == 1)
+            {
+                SetNud(nudPlotterDiameter, (decimal)(toolProp.Plotter.Diameter = tools.Plotter.Diameter));
+                SetNud(nudPlotterFeedXY, (decimal)(toolProp.Plotter.FeedXY = tools.Plotter.FeedXY));
+                SetNud(nudPlotterSPD, (decimal)(toolProp.Plotter.FinalS = tools.Plotter.FinalS));
+                SetNud(nudPlotterZPD, (decimal)(toolProp.Plotter.FinalZ = tools.Plotter.FinalZ));
+                CbPlotterUseLaser.Checked = toolProp.Plotter.UseSorZ = tools.Plotter.UseSorZ;
+                toolProp.Plotter.FeedZ = tools.Plotter.FeedZ;
+                toolProp.Plotter.SaveZ = tools.Plotter.SaveZ;
+                toolProp.Plotter.SaveS = tools.Plotter.SaveS;
+                toolProp.Plotter.UseM3 = tools.Plotter.UseM3;
+            }
+            if (dev == 2)
+            {
+                SetNud(nudRouterDiameter, (decimal)(toolProp.Router.Diameter = tools.Router.Diameter));
+                SetNud(nudRouterFeedXY, (decimal)(toolProp.Router.FeedXY = tools.Router.FeedXY));
+                SetNud(nudRouterFeedZ, (decimal)(toolProp.Router.FeedZ = tools.Router.FeedZ));
+                SetNud(nudRouterZPD, (decimal)(toolProp.Router.FinalZ = tools.Router.FinalZ));
+                toolProp.Router.SaveZ = tools.Router.SaveZ;
+                toolProp.Router.FinalS = tools.Router.FinalS;
+                toolProp.Router.SaveS = tools.Router.SaveS;
+            }
+            this.Invalidate();
+        }
+
         private void GetToolProps()
         {
             //    toolProp.Position = new XyzPoint((double)nudCoordX.Value, (double)nudCoordY.Value, (double)nudCoordZ.Value, (double)nudCoordA.Value);
@@ -162,8 +203,8 @@ namespace GrblPlotter.UserControls
             panelRouter.Enabled = en;
             panelCoordinates.Enabled = en;
             btnSetupFill.Enabled = en;
-        //    if (!Enabled)
-        //        BackColor = Color.LightGray;
+            //    if (!Enabled)
+            //        BackColor = Color.LightGray;
             SetFillBtn(visibleTab);
             controlEnabled = en;
             Invalidate();
@@ -278,10 +319,13 @@ namespace GrblPlotter.UserControls
 
         private void Nud_ValueChanged(object sender, System.EventArgs e)
         {
-            SettingChanged = true;
-            OnClick(e);
-            BackColor = Color.OrangeRed;
-            Invalidate();
+            if (controlEnabled)
+            {
+                SettingChanged = true;
+                OnClick(e);
+                BackColor = Color.OrangeRed;
+                Invalidate();
+            }
         }
 
         private void CbM3_CheckedChanged(object sender, System.EventArgs e)
