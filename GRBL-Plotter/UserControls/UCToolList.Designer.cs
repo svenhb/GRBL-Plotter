@@ -71,6 +71,7 @@
             this.label10 = new System.Windows.Forms.Label();
             this.BtnHelp = new System.Windows.Forms.Button();
             this.BtnSetupImageImport = new System.Windows.Forms.Button();
+            this.CbApplyToolList = new System.Windows.Forms.CheckBox();
             this.HeadlineCoordinate = new System.Windows.Forms.Panel();
             this.label9 = new System.Windows.Forms.Label();
             this.PanelNoXML = new System.Windows.Forms.Panel();
@@ -78,6 +79,8 @@
             this.BtnPresetFromColorPalette = new System.Windows.Forms.Button();
             this.LblDevice = new System.Windows.Forms.Label();
             this.PanelTranslation = new System.Windows.Forms.Panel();
+            this.LblSetupToolHeadline = new System.Windows.Forms.Label();
+            this.LblSetupToolHideUnused = new System.Windows.Forms.Label();
             this.LblSetupInfo = new System.Windows.Forms.Label();
             this.LblSetup6 = new System.Windows.Forms.Label();
             this.LblSetup5 = new System.Windows.Forms.Label();
@@ -87,9 +90,6 @@
             this.LblSetup2 = new System.Windows.Forms.Label();
             this.LblSetup1 = new System.Windows.Forms.Label();
             this.BtnSetup = new System.Windows.Forms.Button();
-            this.LblSetupToolHideUnused = new System.Windows.Forms.Label();
-            this.CbApplyToolList = new System.Windows.Forms.CheckBox();
-            this.LblSetupToolHeadline = new System.Windows.Forms.Label();
             this.contextMenuStrip1.SuspendLayout();
             this.HeadlineLaser.SuspendLayout();
             this.HeadlinePlotter.SuspendLayout();
@@ -375,6 +375,16 @@
             this.BtnSetupImageImport.UseVisualStyleBackColor = true;
             this.BtnSetupImageImport.Click += new System.EventHandler(this.BtnSetupImageImport_Click);
             // 
+            // CbApplyToolList
+            // 
+            resources.ApplyResources(this.CbApplyToolList, "CbApplyToolList");
+            this.CbApplyToolList.Checked = global::GrblPlotter.Properties.Settings.Default.importGCToolListUse;
+            this.CbApplyToolList.DataBindings.Add(new System.Windows.Forms.Binding("Checked", global::GrblPlotter.Properties.Settings.Default, "importGCToolListUse", true, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged));
+            this.CbApplyToolList.Name = "CbApplyToolList";
+            this.toolTip1.SetToolTip(this.CbApplyToolList, resources.GetString("CbApplyToolList.ToolTip"));
+            this.CbApplyToolList.UseVisualStyleBackColor = true;
+            this.CbApplyToolList.CheckedChanged += new System.EventHandler(this.CbApplyToolTable_CheckedChanged);
+            // 
             // HeadlineCoordinate
             // 
             this.HeadlineCoordinate.Controls.Add(this.label9);
@@ -426,6 +436,16 @@
             resources.ApplyResources(this.PanelTranslation, "PanelTranslation");
             this.PanelTranslation.Name = "PanelTranslation";
             // 
+            // LblSetupToolHeadline
+            // 
+            resources.ApplyResources(this.LblSetupToolHeadline, "LblSetupToolHeadline");
+            this.LblSetupToolHeadline.Name = "LblSetupToolHeadline";
+            // 
+            // LblSetupToolHideUnused
+            // 
+            resources.ApplyResources(this.LblSetupToolHideUnused, "LblSetupToolHideUnused");
+            this.LblSetupToolHideUnused.Name = "LblSetupToolHideUnused";
+            // 
             // LblSetupInfo
             // 
             resources.ApplyResources(this.LblSetupInfo, "LblSetupInfo");
@@ -472,26 +492,6 @@
             this.BtnSetup.Name = "BtnSetup";
             this.BtnSetup.UseVisualStyleBackColor = true;
             this.BtnSetup.Click += new System.EventHandler(this.BtnSetup_Click);
-            // 
-            // LblSetupToolHideUnused
-            // 
-            resources.ApplyResources(this.LblSetupToolHideUnused, "LblSetupToolHideUnused");
-            this.LblSetupToolHideUnused.Name = "LblSetupToolHideUnused";
-            // 
-            // CbApplyToolList
-            // 
-            resources.ApplyResources(this.CbApplyToolList, "CbApplyToolList");
-            this.CbApplyToolList.Checked = global::GrblPlotter.Properties.Settings.Default.importGCToolListUse;
-            this.CbApplyToolList.DataBindings.Add(new System.Windows.Forms.Binding("Checked", global::GrblPlotter.Properties.Settings.Default, "importGCToolListUse", true, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged));
-            this.CbApplyToolList.Name = "CbApplyToolList";
-            this.toolTip1.SetToolTip(this.CbApplyToolList, resources.GetString("CbApplyToolList.ToolTip"));
-            this.CbApplyToolList.UseVisualStyleBackColor = true;
-            this.CbApplyToolList.CheckedChanged += new System.EventHandler(this.CbApplyToolTable_CheckedChanged);
-            // 
-            // LblSetupToolHeadline
-            // 
-            resources.ApplyResources(this.LblSetupToolHeadline, "LblSetupToolHeadline");
-            this.LblSetupToolHeadline.Name = "LblSetupToolHeadline";
             // 
             // UCToolList
             // 

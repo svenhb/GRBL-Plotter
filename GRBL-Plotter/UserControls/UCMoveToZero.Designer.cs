@@ -43,9 +43,10 @@ namespace GrblPlotter.UserControls
             this.CbG0 = new System.Windows.Forms.CheckBox();
             this.BtnStop = new System.Windows.Forms.Button();
             this.GbZero = new System.Windows.Forms.GroupBox();
+            this.BtnCustom1 = new System.Windows.Forms.Button();
+            this.LblSetupHeadline = new System.Windows.Forms.Label();
             this.BtnSetup = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.LblSetupHeadline = new System.Windows.Forms.Label();
             this.GbZero.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -133,10 +134,23 @@ namespace GrblPlotter.UserControls
             this.GbZero.Controls.Add(this.BtnZ);
             this.GbZero.Controls.Add(this.BtnB);
             this.GbZero.Controls.Add(this.BtnA);
+            this.GbZero.Controls.Add(this.BtnCustom1);
             resources.ApplyResources(this.GbZero, "GbZero");
             this.GbZero.Name = "GbZero";
             this.GbZero.TabStop = false;
             this.toolTip1.SetToolTip(this.GbZero, resources.GetString("GbZero.ToolTip"));
+            // 
+            // BtnCustom1
+            // 
+            resources.ApplyResources(this.BtnCustom1, "BtnCustom1");
+            this.BtnCustom1.Name = "BtnCustom1";
+            this.BtnCustom1.UseVisualStyleBackColor = true;
+            this.BtnCustom1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.BtnCustom1_MouseDown);
+            // 
+            // LblSetupHeadline
+            // 
+            resources.ApplyResources(this.LblSetupHeadline, "LblSetupHeadline");
+            this.LblSetupHeadline.Name = "LblSetupHeadline";
             // 
             // BtnSetup
             // 
@@ -144,11 +158,6 @@ namespace GrblPlotter.UserControls
             this.BtnSetup.Name = "BtnSetup";
             this.BtnSetup.UseVisualStyleBackColor = true;
             this.BtnSetup.Click += new System.EventHandler(this.BtnSetup_Click);
-            // 
-            // LblSetupHeadline
-            // 
-            resources.ApplyResources(this.LblSetupHeadline, "LblSetupHeadline");
-            this.LblSetupHeadline.Name = "LblSetupHeadline";
             // 
             // UCMoveToZero
             // 
@@ -179,5 +188,6 @@ namespace GrblPlotter.UserControls
         private ToolTip toolTip1;
         private Button BtnSetup;
         private Label LblSetupHeadline;
+        private Button BtnCustom1;
     }
 }

@@ -21,16 +21,15 @@
 */
 
 using GrblPlotter.Helper;
-using NLog;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace GrblPlotter.UserControls
 {
     public partial class UCMoveToZero : UserControl
     {
+        private readonly int customButtonNr = 31;
         private readonly float DpiScaling;
         private bool isLarge = true;
         private readonly bool hasJogging = true;
@@ -42,11 +41,14 @@ namespace GrblPlotter.UserControls
         private int feed = 10000;
         MyControl m = new MyControl();
 
-   //     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
-   
+        //     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+
         public event EventHandler<UserControlCmdEventArgs> RaiseCmdEvent;
         internal virtual void OnRaiseCmdEvent(UserControlCmdEventArgs e)
         { RaiseCmdEvent?.Invoke(this, e); }
+        public event EventHandler<UserControlGuiControlEventArgs> RaiseGuiControlEvent;
+        protected virtual void OnRaiseGuiControlEvent(UserControlGuiControlEventArgs e)
+        { RaiseGuiControlEvent?.Invoke(this, e); }
 
         System.Windows.Forms.Timer foldTimer = new System.Windows.Forms.Timer();
 
@@ -88,11 +90,18 @@ namespace GrblPlotter.UserControls
             isLarge = setLarge;
             Invalidate();
         }
-      
+
         internal void EnableButtons(bool enable)
         {
             MyControl.EnableButtons(GbZero, enable);
             BtnSetup.Enabled = true;
+        }
+        public void SetButtonProp(int btnNr, string prop)
+        {
+            if (btnNr == 1)
+            {
+                toolTip1.SetToolTip(BtnCustom1, MyControl.SetButtonProperty(BtnCustom1, prop));
+            }
         }
 
         internal void SetCommandProtocol(CommandProtocol val)
@@ -146,6 +155,13 @@ namespace GrblPlotter.UserControls
             else
                 OnRaiseCmdEvent(new UserControlCmdEventArgs(string.Format("{0}{1}F{2}", jogCommand, axis, feed).Replace(",", "."), 0, sender, e));
         }
+        private void BtnCustom1_MouseDown(object sender, MouseEventArgs e)
+        {
+            int btnNr = customButtonNr;
+            if (e.Button == MouseButtons.Right)
+                btnNr *= -1;
+            OnRaiseGuiControlEvent(new UserControlGuiControlEventArgs(GuiControl.customButton, btnNr));
+        }
 
         #region FOLD-UNFOLD
         private void GbZero_MouseEnter(object sender, EventArgs e)
@@ -191,7 +207,8 @@ namespace GrblPlotter.UserControls
         {
             BtnSetup.Left = this.Width - (int)(DpiScaling * MyControl.BtnSetupRight);
 
-            CbG0.Top= BtnXY.Top = (int)(DpiScaling*38);
+            BtnXY.Top = (int)(DpiScaling * 38);
+            CbG0.Top = (int)(DpiScaling * 40);
             BtnStop.Top = (int)(DpiScaling * 62);
         }
 
@@ -204,23 +221,25 @@ namespace GrblPlotter.UserControls
             if (val < 4)
             {
                 BtnA.Visible = BtnB.Visible = BtnC.Visible = false;
+                BtnCustom1.Visible = true;
                 this.Width = (int)(DpiScaling * 165);
             }
             if (val == 4)
             {
                 BtnA.Visible = true;
-                BtnB.Visible = BtnC.Visible = false;
+                BtnB.Visible = BtnC.Visible = BtnCustom1.Visible = false;
                 this.Width = (int)(DpiScaling * 200);
             }
             if (val == 5)
             {
                 BtnA.Visible = BtnB.Visible = true;
-                BtnC.Visible = false;
+                BtnC.Visible = BtnCustom1.Visible = false;
                 this.Width = (int)(DpiScaling * 235);
             }
             if (val == 6)
             {
                 BtnA.Visible = BtnB.Visible = BtnC.Visible = true;
+                BtnCustom1.Visible = false;
                 this.Width = (int)(DpiScaling * 270);
             }
 

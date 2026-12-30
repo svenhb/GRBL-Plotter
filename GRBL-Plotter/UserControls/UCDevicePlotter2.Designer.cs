@@ -38,6 +38,7 @@
             this.btnCustom1 = new System.Windows.Forms.Button();
             this.PanelPenChange = new System.Windows.Forms.Panel();
             this.GbToolChange = new System.Windows.Forms.GroupBox();
+            this.BtnStartToolSplit = new System.Windows.Forms.Button();
             this.BtnStartToolProbe = new System.Windows.Forms.Button();
             this.BtnStartToolSelect = new System.Windows.Forms.Button();
             this.NudToolNr = new System.Windows.Forms.NumericUpDown();
@@ -48,7 +49,6 @@
             this.BtnGripperClose = new System.Windows.Forms.Button();
             this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.BtnStartToolSplit = new System.Windows.Forms.Button();
             this.TableLayoutPanel1.SuspendLayout();
             this.PanelPenChange.SuspendLayout();
             this.GbToolChange.SuspendLayout();
@@ -126,6 +126,14 @@
             resources.ApplyResources(this.GbToolChange, "GbToolChange");
             this.GbToolChange.Name = "GbToolChange";
             this.GbToolChange.TabStop = false;
+            // 
+            // BtnStartToolSplit
+            // 
+            resources.ApplyResources(this.BtnStartToolSplit, "BtnStartToolSplit");
+            this.BtnStartToolSplit.Name = "BtnStartToolSplit";
+            this.toolTip1.SetToolTip(this.BtnStartToolSplit, resources.GetString("BtnStartToolSplit.ToolTip"));
+            this.BtnStartToolSplit.UseVisualStyleBackColor = true;
+            this.BtnStartToolSplit.Click += new System.EventHandler(this.BtnStartToolSplit_Click);
             // 
             // BtnStartToolProbe
             // 
@@ -213,14 +221,6 @@
             this.checkBox1.Name = "checkBox1";
             this.toolTip1.SetToolTip(this.checkBox1, resources.GetString("checkBox1.ToolTip"));
             this.checkBox1.UseVisualStyleBackColor = true;
-            // 
-            // BtnStartToolSplit
-            // 
-            resources.ApplyResources(this.BtnStartToolSplit, "BtnStartToolSplit");
-            this.BtnStartToolSplit.Name = "BtnStartToolSplit";
-            this.toolTip1.SetToolTip(this.BtnStartToolSplit, resources.GetString("BtnStartToolSplit.ToolTip"));
-            this.BtnStartToolSplit.UseVisualStyleBackColor = true;
-            this.BtnStartToolSplit.Click += new System.EventHandler(this.BtnStartToolSplit_Click);
             // 
             // UCDevicePlotter2
             // 

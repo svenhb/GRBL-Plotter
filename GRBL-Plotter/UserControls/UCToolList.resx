@@ -145,7 +145,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;FlpToolList.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>14</value>
   </data>
   <data name="label1.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -164,7 +164,6 @@
   </data>
   <data name="label1.Text" xml:space="preserve">
     <value>Layer</value>
-    <comment>1</comment>
   </data>
   <data name="&gt;&gt;label1.Name" xml:space="preserve">
     <value>label1</value>
@@ -195,7 +194,6 @@
   </data>
   <data name="label2.Text" xml:space="preserve">
     <value>Name</value>
-    <comment>1</comment>
   </data>
   <data name="&gt;&gt;label2.Name" xml:space="preserve">
     <value>label2</value>
@@ -226,11 +224,12 @@
   </data>
   <data name="label3.Text" xml:space="preserve">
     <value>Power</value>
-    <comment>1</comment>
   </data>
+  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>175, 21</value>
+  </metadata>
   <data name="label3.ToolTip" xml:space="preserve">
     <value>Laser power</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label3.Name" xml:space="preserve">
     <value>label3</value>
@@ -261,11 +260,9 @@
   </data>
   <data name="label4.Text" xml:space="preserve">
     <value>Speed</value>
-    <comment>1</comment>
   </data>
   <data name="label4.ToolTip" xml:space="preserve">
     <value>Moving speed of the laser</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label4.Name" xml:space="preserve">
     <value>label4</value>
@@ -296,11 +293,9 @@
   </data>
   <data name="label5.Text" xml:space="preserve">
     <value>Passes</value>
-    <comment>1</comment>
   </data>
   <data name="label5.ToolTip" xml:space="preserve">
     <value>Number of repetitions for each figure</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label5.Name" xml:space="preserve">
     <value>label5</value>
@@ -331,14 +326,12 @@
   </data>
   <data name="label6.Text" xml:space="preserve">
     <value>M3/4</value>
-    <comment>1</comment>
   </data>
   <data name="label6.ToolTip" xml:space="preserve">
     <value>grbl $32 setting
 M3 Constant Laser Power Mode: Constant laser power mode simply keeps the laser power as programmed, regardless if the machine is moving,
 M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust laser power based on the current speed relative to the programmed rate. 
 </value>
-    <comment>ttt</comment>
   </data>
   <data name="&gt;&gt;label6.Name" xml:space="preserve">
     <value>label6</value>
@@ -369,11 +362,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label7.Text" xml:space="preserve">
     <value>Air</value>
-    <comment>1</comment>
   </data>
   <data name="label7.ToolTip" xml:space="preserve">
     <value>Activate Air, using the given command (device laser tab - setup)</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label7.Name" xml:space="preserve">
     <value>label7</value>
@@ -387,33 +378,32 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <metadata name="contextMenuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>21, 21</value>
+  </metadata>
   <data name="TsmiByNrAscending.Size" type="System.Drawing.Size, System.Drawing">
     <value>214, 22</value>
   </data>
   <data name="TsmiByNrAscending.Text" xml:space="preserve">
     <value>Sort by ToolNr ascending</value>
-    <comment>tsmi</comment>
   </data>
   <data name="TsmiByNrDescending.Size" type="System.Drawing.Size, System.Drawing">
     <value>214, 22</value>
   </data>
   <data name="TsmiByNrDescending.Text" xml:space="preserve">
     <value>Sort by ToolNr descending</value>
-    <comment>tsmi</comment>
   </data>
   <data name="TsmiByColorAscending.Size" type="System.Drawing.Size, System.Drawing">
     <value>214, 22</value>
   </data>
   <data name="TsmiByColorAscending.Text" xml:space="preserve">
     <value>Sort by Color ascending</value>
-    <comment>tsmi</comment>
   </data>
   <data name="TsmiByColorDescending.Size" type="System.Drawing.Size, System.Drawing">
     <value>214, 22</value>
   </data>
   <data name="TsmiByColorDescending.Text" xml:space="preserve">
     <value>Sort by Color Descending</value>
-    <comment>tsmi</comment>
   </data>
   <data name="toolStripSeparator1.Size" type="System.Drawing.Size, System.Drawing">
     <value>211, 6</value>
@@ -423,7 +413,6 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="TsmiDeleteTool.Text" xml:space="preserve">
     <value>Delete tool</value>
-    <comment>1</comment>
   </data>
   <data name="toolStripSeparator2.Size" type="System.Drawing.Size, System.Drawing">
     <value>211, 6</value>
@@ -433,7 +422,6 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="TsmiRenumber.Text" xml:space="preserve">
     <value>Renumber Tools</value>
-    <comment>tsmi</comment>
   </data>
   <data name="contextMenuStrip1.Size" type="System.Drawing.Size, System.Drawing">
     <value>215, 148</value>
@@ -458,11 +446,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="BtnSaveToolList.Text" xml:space="preserve">
     <value>Save</value>
-    <comment>btn3</comment>
   </data>
   <data name="BtnSaveToolList.ToolTip" xml:space="preserve">
     <value>Save shown tool list to file</value>
-    <comment>tip</comment>
   </data>
   <data name="&gt;&gt;BtnSaveToolList.Name" xml:space="preserve">
     <value>BtnSaveToolList</value>
@@ -474,7 +460,7 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
     <value>$this</value>
   </data>
   <data name="&gt;&gt;BtnSaveToolList.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>12</value>
   </data>
   <data name="HeadlineLaser.Location" type="System.Drawing.Point, System.Drawing">
     <value>1, 30</value>
@@ -495,7 +481,7 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
     <value>$this</value>
   </data>
   <data name="&gt;&gt;HeadlineLaser.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>11</value>
   </data>
   <data name="LblPlotterLaser.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -514,11 +500,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="LblPlotterLaser.Text" xml:space="preserve">
     <value>Laser</value>
-    <comment>1</comment>
   </data>
   <data name="LblPlotterLaser.ToolTip" xml:space="preserve">
     <value>Activate laser instead of Z-axis for pen, using settings from the laser page for the specific tool-nr.</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;LblPlotterLaser.Name" xml:space="preserve">
     <value>LblPlotterLaser</value>
@@ -549,11 +533,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label23.Text" xml:space="preserve">
     <value>Pen ⌀</value>
-    <comment>1</comment>
   </data>
   <data name="label23.ToolTip" xml:space="preserve">
     <value>Pen diameter</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label23.Name" xml:space="preserve">
     <value>label23</value>
@@ -584,11 +566,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="LblPlotterS.Text" xml:space="preserve">
     <value>S Pen down</value>
-    <comment>1</comment>
   </data>
   <data name="LblPlotterS.ToolTip" xml:space="preserve">
     <value>PWM value for the servo for pen-down</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;LblPlotterS.Name" xml:space="preserve">
     <value>LblPlotterS</value>
@@ -619,7 +599,6 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label8.Text" xml:space="preserve">
     <value>Pen</value>
-    <comment>1</comment>
   </data>
   <data name="&gt;&gt;label8.Name" xml:space="preserve">
     <value>label8</value>
@@ -650,11 +629,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label12.Text" xml:space="preserve">
     <value>FeedXY</value>
-    <comment>1</comment>
   </data>
   <data name="label12.ToolTip" xml:space="preserve">
     <value>Moving speed of the pen</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label12.Name" xml:space="preserve">
     <value>label12</value>
@@ -685,7 +662,6 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="LblPlotterZ.Text" xml:space="preserve">
     <value>Z Pen down</value>
-    <comment>1</comment>
   </data>
   <data name="&gt;&gt;LblPlotterZ.Name" xml:space="preserve">
     <value>LblPlotterZ</value>
@@ -716,7 +692,6 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label14.Text" xml:space="preserve">
     <value>Name</value>
-    <comment>1</comment>
   </data>
   <data name="&gt;&gt;label14.Name" xml:space="preserve">
     <value>label14</value>
@@ -749,7 +724,7 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
     <value>$this</value>
   </data>
   <data name="&gt;&gt;HeadlinePlotter.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>10</value>
   </data>
   <data name="label24.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -768,11 +743,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label24.Text" xml:space="preserve">
     <value>Tool ⌀</value>
-    <comment>1</comment>
   </data>
   <data name="label24.ToolTip" xml:space="preserve">
     <value>Tool diameter</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label24.Name" xml:space="preserve">
     <value>label24</value>
@@ -803,7 +776,6 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label15.Text" xml:space="preserve">
     <value>Tool</value>
-    <comment>1</comment>
   </data>
   <data name="&gt;&gt;label15.Name" xml:space="preserve">
     <value>label15</value>
@@ -834,11 +806,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label18.Text" xml:space="preserve">
     <value>Final Z</value>
-    <comment>1</comment>
   </data>
   <data name="label18.ToolTip" xml:space="preserve">
     <value>FInal z position to use</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label18.Name" xml:space="preserve">
     <value>label18</value>
@@ -869,11 +839,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label19.Text" xml:space="preserve">
     <value>FeedXY</value>
-    <comment>1</comment>
   </data>
   <data name="label19.ToolTip" xml:space="preserve">
     <value>Moving speed of the router</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label19.Name" xml:space="preserve">
     <value>label19</value>
@@ -904,11 +872,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label20.Text" xml:space="preserve">
     <value>FeedZ</value>
-    <comment>1</comment>
   </data>
   <data name="label20.ToolTip" xml:space="preserve">
     <value>Speed for the z axis</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label20.Name" xml:space="preserve">
     <value>label20</value>
@@ -939,7 +905,6 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label21.Text" xml:space="preserve">
     <value>Name</value>
-    <comment>1</comment>
   </data>
   <data name="&gt;&gt;label21.Name" xml:space="preserve">
     <value>label21</value>
@@ -972,7 +937,7 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
     <value>$this</value>
   </data>
   <data name="&gt;&gt;HeadlineRouter.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>9</value>
   </data>
   <data name="BtnLoadToolList.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -988,12 +953,10 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="BtnLoadToolList.Text" xml:space="preserve">
     <value>Load</value>
-    <comment>btn2</comment>
   </data>
   <data name="BtnLoadToolList.ToolTip" xml:space="preserve">
     <value>Load tool list from file
 </value>
-    <comment>tip</comment>
   </data>
   <data name="&gt;&gt;BtnLoadToolList.Name" xml:space="preserve">
     <value>BtnLoadToolList</value>
@@ -1005,7 +968,7 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
     <value>$this</value>
   </data>
   <data name="&gt;&gt;BtnLoadToolList.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>8</value>
   </data>
   <data name="BtnReloadGraphic.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 10pt</value>
@@ -1024,11 +987,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="BtnReloadGraphic.Text" xml:space="preserve">
     <value>Reload graphic</value>
-    <comment>btn5</comment>
   </data>
   <data name="BtnReloadGraphic.ToolTip" xml:space="preserve">
     <value>Reload graphic to update or apply  tool list</value>
-    <comment>tip</comment>
   </data>
   <data name="&gt;&gt;BtnReloadGraphic.Name" xml:space="preserve">
     <value>BtnReloadGraphic</value>
@@ -1040,19 +1001,16 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
     <value>$this</value>
   </data>
   <data name="&gt;&gt;BtnReloadGraphic.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>7</value>
   </data>
   <data name="CbGroupSelection.Items" xml:space="preserve">
     <value>Group by color</value>
-    <comment>cb</comment>
   </data>
   <data name="CbGroupSelection.Items1" xml:space="preserve">
     <value>Group by width</value>
-    <comment>cb</comment>
   </data>
   <data name="CbGroupSelection.Items2" xml:space="preserve">
     <value>Group by layer</value>
-    <comment>cb</comment>
   </data>
   <data name="CbGroupSelection.Location" type="System.Drawing.Point, System.Drawing">
     <value>420, 116</value>
@@ -1065,11 +1023,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="CbGroupSelection.Text" xml:space="preserve">
     <value>Group by color</value>
-    <comment>cb</comment>
   </data>
   <data name="CbGroupSelection.ToolTip" xml:space="preserve">
     <value>Group figures by color, width or layer and assign to a tool.</value>
-    <comment>tip</comment>
   </data>
   <data name="&gt;&gt;CbGroupSelection.Name" xml:space="preserve">
     <value>CbGroupSelection</value>
@@ -1081,7 +1037,7 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
     <value>$this</value>
   </data>
   <data name="&gt;&gt;CbGroupSelection.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>6</value>
   </data>
   <data name="label10.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1100,11 +1056,9 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
   </data>
   <data name="label10.Text" xml:space="preserve">
     <value>Gcode</value>
-    <comment>1</comment>
   </data>
   <data name="label10.ToolTip" xml:space="preserve">
     <value>GCode commands to execute, before applying the tool-nr.</value>
-    <comment>tt</comment>
   </data>
   <data name="&gt;&gt;label10.Name" xml:space="preserve">
     <value>label10</value>
@@ -1146,7 +1100,7 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
     <value>$this</value>
   </data>
   <data name="&gt;&gt;BtnHelp.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>4</value>
   </data>
   <data name="BtnSetupImageImport.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -1179,7 +1133,46 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
     <value>$this</value>
   </data>
   <data name="&gt;&gt;BtnSetupImageImport.ZOrder" xml:space="preserve">
-    <value>17</value>
+    <value>16</value>
+  </data>
+  <data name="CbApplyToolList.Appearance" type="System.Windows.Forms.Appearance, System.Windows.Forms">
+    <value>Button</value>
+  </data>
+  <data name="CbApplyToolList.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 10pt</value>
+  </data>
+  <data name="CbApplyToolList.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="CbApplyToolList.Location" type="System.Drawing.Point, System.Drawing">
+    <value>420, 2</value>
+  </data>
+  <data name="CbApplyToolList.Size" type="System.Drawing.Size, System.Drawing">
+    <value>120, 34</value>
+  </data>
+  <data name="CbApplyToolList.TabIndex" type="System.Int32, mscorlib">
+    <value>21</value>
+  </data>
+  <data name="CbApplyToolList.Text" xml:space="preserve">
+    <value>Apply tool list</value>
+  </data>
+  <data name="CbApplyToolList.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="CbApplyToolList.ToolTip" xml:space="preserve">
+    <value>Apply shown tool list settings on next graphic import</value>
+  </data>
+  <data name="&gt;&gt;CbApplyToolList.Name" xml:space="preserve">
+    <value>CbApplyToolList</value>
+  </data>
+  <data name="&gt;&gt;CbApplyToolList.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;CbApplyToolList.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;CbApplyToolList.ZOrder" xml:space="preserve">
+    <value>13</value>
   </data>
   <data name="label9.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1230,7 +1223,7 @@ M4 Dynamic Laser Power Mode: Dynamic laser power mode will automatically adjust 
     <value>$this</value>
   </data>
   <data name="&gt;&gt;HeadlineCoordinate.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>5</value>
   </data>
   <data name="LblNoXML.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 10pt</value>
@@ -1285,7 +1278,7 @@ Import a graphic to fix.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;PanelNoXML.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>1</value>
   </data>
   <data name="BtnPresetFromColorPalette.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -1312,7 +1305,7 @@ Import a graphic to fix.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;BtnPresetFromColorPalette.ZOrder" xml:space="preserve">
-    <value>16</value>
+    <value>15</value>
   </data>
   <data name="LblDevice.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1345,7 +1338,7 @@ Import a graphic to fix.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;LblDevice.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>3</value>
   </data>
   <data name="LblSetupToolHeadline.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1422,7 +1415,6 @@ Import a graphic to fix.</value>
   <data name="LblSetupInfo.Text" xml:space="preserve">
     <value>Use 'Geometric trace' for geometric shapes and pixel graphics
 </value>
-    <comment>2</comment>
   </data>
   <data name="&gt;&gt;LblSetupInfo.Name" xml:space="preserve">
     <value>LblSetupInfo</value>
@@ -1668,7 +1660,7 @@ Import a graphic to fix.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;PanelTranslation.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>2</value>
   </data>
   <data name="BtnSetup.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -1695,49 +1687,11 @@ Import a graphic to fix.</value>
     <value>$this</value>
   </data>
   <data name="&gt;&gt;BtnSetup.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>0</value>
   </data>
-  <data name="CbApplyToolList.Appearance" type="System.Windows.Forms.Appearance, System.Windows.Forms">
-    <value>Button</value>
-  </data>
-  <data name="CbApplyToolList.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 10pt</value>
-  </data>
-  <data name="CbApplyToolList.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="CbApplyToolList.Location" type="System.Drawing.Point, System.Drawing">
-    <value>420, 2</value>
-  </data>
-  <data name="CbApplyToolList.Size" type="System.Drawing.Size, System.Drawing">
-    <value>120, 34</value>
-  </data>
-  <data name="CbApplyToolList.TabIndex" type="System.Int32, mscorlib">
-    <value>21</value>
-  </data>
-  <data name="CbApplyToolList.Text" xml:space="preserve">
-    <value>Apply tool list</value>
-    <comment>btn1</comment>
-  </data>
-  <data name="CbApplyToolList.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
-  <data name="CbApplyToolList.ToolTip" xml:space="preserve">
-    <value>Apply shown tool list settings on next graphic import</value>
-    <comment>tip</comment>
-  </data>
-  <data name="&gt;&gt;CbApplyToolList.Name" xml:space="preserve">
-    <value>CbApplyToolList</value>
-  </data>
-  <data name="&gt;&gt;CbApplyToolList.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;CbApplyToolList.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;CbApplyToolList.ZOrder" xml:space="preserve">
-    <value>14</value>
-  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="$this.Size" type="System.Drawing.Size, System.Drawing">
     <value>846, 202</value>
   </data>
@@ -1801,52 +1755,4 @@ Import a graphic to fix.</value>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.UserControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="BtnExtra.ToolTip" xml:space="preserve">
-    <value />
-    <comment>tip</comment>
-  </data>
-  <data name="BtnPresetY.ToolTip" xml:space="preserve">
-    <value />
-    <comment>tip</comment>
-  </data>
-  <data name="BtnPresetX.ToolTip" xml:space="preserve">
-    <value />
-    <comment>tip</comment>
-  </data>
-  <data name="BtnExtra.Text" xml:space="preserve">
-    <value />
-    <comment>btn6</comment>
-  </data>
-  <data name="BtnPresetY.Text" xml:space="preserve">
-    <value />
-    <comment>btn8</comment>
-  </data>
-  <data name="BtnPresetX.Text" xml:space="preserve">
-    <value />
-    <comment>btn7</comment>
-  </data>
-  <data name="BtnPreset.Text" xml:space="preserve">
-    <value />
-    <comment>btn4</comment>
-  </data>
-  <data name="label25.Text" xml:space="preserve">
-    <value />
-  </data>
-  <data name="BtnMoveToToolOffset.Text" xml:space="preserve">
-    <value />
-    <comment>1</comment>
-  </data>
-  <data name="BtnMoveToToolOffset.ToolTip" xml:space="preserve">
-    <value />
-    <comment>2</comment>
-  </data>
-  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>175, 21</value>
-  </metadata>
-  <metadata name="contextMenuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>21, 21</value>
-  </metadata>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
 </root>
