@@ -42,6 +42,7 @@
  * 2025-02-23 add M6PassThrough CbToolChangeM6PassThrough #435
  * 2026-04-09 GUI rework for vers. 1.8.0.0
  * 2026-06-11 f:ImportCSVToDgv disable tool table related functions
+ * 2026-12-26 l:360 add version string
 */
 
 using GrblPlotter.Helper;
@@ -87,6 +88,13 @@ namespace GrblPlotter
                 BtnGetFilterValueKeepWidth.Text = value;
             }
         }
+        internal string NewVersionString
+        {
+            set
+            {
+                TbGrblVersionString.Text = value;
+            }
+        }
         internal string NewCustomString
         {
             set
@@ -94,6 +102,7 @@ namespace GrblPlotter
                 TbGrblCustomString.Text = value;
             }
         }
+
         public ControlSetupForm()
         {
             Logger.Trace("++++++ ControlSetupForm START ++++++");
@@ -348,6 +357,7 @@ namespace GrblPlotter
 
             CbImportGraphicSortDistanceStart.SelectedIndex = Properties.Settings.Default.importGraphicSortDistanceStart;
 
+            TbGrblVersionString.Text = Grbl.GetInfo("VER");
             TbGrblCustomString.Text = Grbl.GetInfo("VER1");
 
             tabControl_Level1.TabPages.Remove(tabPage14);   // disable Tool table page
@@ -2551,6 +2561,7 @@ namespace GrblPlotter
             try
             {
                 string fname = TbGrblCustomString.Text;
+                if (fname == "") fname = TbGrblVersionString.Text;
                 if (fname == "") return;
 
                 string section = "Info";
@@ -2590,6 +2601,7 @@ namespace GrblPlotter
         private void BtnTestGrblCustomStringIniFile_Click(object sender, EventArgs e)
         {
             string fname = TbGrblCustomString.Text;
+            if (fname == "") fname = TbGrblVersionString.Text;
             if (fname == "") return;
 
             string path = Datapath.Usecases + "\\" + fname + ".ini";
@@ -2624,6 +2636,7 @@ namespace GrblPlotter
         private void BtnOpenGrblCustomStringIniFile_Click(object sender, EventArgs e)
         {
             string fname = TbGrblCustomString.Text;
+            if (fname == "") fname = TbGrblVersionString.Text;
             if (fname == "") return;
             string iniPath = Datapath.Usecases + "\\" + fname + ".ini";
             Process.Start("notepad.exe", iniPath);

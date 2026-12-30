@@ -427,67 +427,9 @@ namespace GrblPlotter
             return dataValue.Length;
         }
 
-    /*    internal static int GetPosition(int serNr, string text, ref XyzPoint position)
-        {
-            return GetPositionNew(serNr, text, ref position);
-
-            string[] dataField = text.Split(':');
-            if (dataField.Length <= 1)
-                return 0;
-
-            string[] dataValue = dataField[1].Split(',');
-            //            axisA = false; axisB = false; axisC = false;
-            int axisCountLocal = 0;
-            if (dataValue.Length == 1)
-            {
-                Double.TryParse(dataValue[0], NumberStyles.Any, CultureInfo.InvariantCulture, out position.Z);
-                position.X = 0;
-                position.Y = 0;
-            }
-            if (dataValue.Length == 2)	// 2021-11-03 just two coordinates
-            {
-                Double.TryParse(dataValue[0], NumberStyles.Any, CultureInfo.InvariantCulture, out position.X);
-                Double.TryParse(dataValue[1], NumberStyles.Any, CultureInfo.InvariantCulture, out position.Y);
-                position.Z = 0;
-                axisCountLocal = 2;
-            }
-            if (dataValue.Length > 2)
-            {
-                Double.TryParse(dataValue[0], NumberStyles.Any, CultureInfo.InvariantCulture, out position.X);
-                Double.TryParse(dataValue[1], NumberStyles.Any, CultureInfo.InvariantCulture, out position.Y);
-                Double.TryParse(dataValue[2], NumberStyles.Any, CultureInfo.InvariantCulture, out position.Z);
-                axisCountLocal = 3;
-            }
-            if (dataValue.Length > 3)
-            {
-                Double.TryParse(dataValue[3], NumberStyles.Any, CultureInfo.InvariantCulture, out position.A);
-                axisCountLocal++;
-                if (serNr == 1) axisA = true;
-            }
-            if (dataValue.Length > 4)
-            {
-                Double.TryParse(dataValue[4], NumberStyles.Any, CultureInfo.InvariantCulture, out position.B);
-                axisCountLocal++;
-                if (serNr == 1) axisB = true;
-            }
-            if (dataValue.Length > 5)
-            {
-                Double.TryParse(dataValue[5], NumberStyles.Any, CultureInfo.InvariantCulture, out position.C);
-                axisCountLocal++;
-                if (serNr == 1) axisC = true;
-            }
-            if (serNr == 1)
-                axisCount = axisCountLocal;
-            return axisCountLocal;
-            //axisA = true; axisB = true; axisC = true;     // for test only
-        }
-*/
-
-
-
-
         internal static void GetOtherFeedbackMessage(string[] dataField)
-        {   // MSG, VER, OPT, AXS	-	key=AXS and AXS0
+        {   // dataField = rxString.Trim(charsToTrim).Split(':')
+            // MSG, VER, OPT, AXS	-	key=AXS and AXS0
             string key;
             for (int i = 1; i < dataField.Length; i++)
             {

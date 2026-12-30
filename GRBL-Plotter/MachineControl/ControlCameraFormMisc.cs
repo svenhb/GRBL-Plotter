@@ -28,6 +28,7 @@
  * 2023-01-06 line 734 check list.count
  * 2023-06-11 f:ProcessShapeDetection l:683, 716 check for empty lists
  * 2026-04-09 GUI rework for vers. 1.8.0.0
+ * 2026-12-25 l:446 etc: check   if (realPoints.Count > 0)
 */
 
 using AForge;
@@ -443,7 +444,10 @@ namespace GrblPlotter
                             if (showLog) Logger.Trace("3) Shape X:{0} Y:{1}   real X:{2}  Y:{3}", shapeCenterInPx.X, shapeCenterInPx.Y, realPos1.X, realPos1.Y);
                         }
                         else
-                            realPos1 = realPoints[0];
+                        {
+                            if (realPoints.Count > 0)
+                            { realPos1 = realPoints[0]; }
+                        }
 
                         if (showLog) Logger.Trace("3) Fiducial detection: 1) real  X:{0:0.00} Y:{1:0.00}", realPos1.X, realPos1.Y);
                         TbRealPoints.Text = string.Format("Assinged position:\r\nX:{0:0.00} Y:{1:0.00} offset", realPos1.X, realPos1.Y);
@@ -453,8 +457,11 @@ namespace GrblPlotter
                             OnRaiseXYEvent(new XYEventArgs(0, 1, new XyPoint(-realPos1.X + teachPoint1.X + Grbl.posWork.X, -realPos1.Y + teachPoint1.Y + Grbl.posWork.Y), "G10 L20 P0"));        // set new coordinates
                             if (!CbUseShapeRecognition.Checked) // adapt manual collected coordinates
                             {
-                                realPointsOffset = realPoints[0] - teachPoint1;
-                                realPoints[0] = teachPoint1;
+                                if (realPoints.Count > 0)
+                                {
+                                    realPointsOffset = realPoints[0] - teachPoint1;
+                                    realPoints[0] = teachPoint1;
+                                }
                             }
                         }
                         else
@@ -464,8 +471,11 @@ namespace GrblPlotter
                             else
                             {   // position was not moved for more accuracy - apply offset 
                                 OnRaiseXYEvent(new XYEventArgs(0, 1, new XyPoint(-realPos1.X + teachPoint1.X + Grbl.posWork.X, -realPos1.Y + teachPoint1.Y + Grbl.posWork.Y), "G10 L20 P0"));        // set new coordinates
-                                realPointsOffset = realPoints[0] - teachPoint1;
-                                realPoints[0] = teachPoint1;
+                                if (realPoints.Count > 0)
+                                {
+                                    realPointsOffset = realPoints[0] - teachPoint1;
+                                    realPoints[0] = teachPoint1;
+                                }
                             }
                         }
 
@@ -569,7 +579,10 @@ namespace GrblPlotter
                             if (showLog) Logger.Trace("6) ShapePx X:{0} Y:{1}   real X:{2:0.00}  Y:{3:0.00}", shapeCenterInPx.X, shapeCenterInPx.Y, realPos2.X, realPos2.Y);
                         }
                         else
-                            realPos2 = realPoints[1];
+                        {
+                            if (realPoints.Count > 1)
+                            { realPos2 = realPoints[1]; }
+                        }
 
 
                         double angle1 = teachPoint1.AngleTo(teachPoint2);       // coordinates from graphics in 2D-view
@@ -597,7 +610,10 @@ namespace GrblPlotter
                             OnRaiseXYEvent(new XYEventArgs(angleResult, scale, teachPoint1, "a"));       // rotate arround TP1
                             if (!CbUseShapeRecognition.Checked)
                             {
-                                realPoints[1] = realPoints[1] - realPointsOffset;
+                                if (realPoints.Count > 1)
+                                {
+                                    realPoints[1] = realPoints[1] - realPointsOffset;
+                                }
                                 ListRealPoints();
                             }
 
