@@ -1,7 +1,7 @@
 ﻿/*  GRBL-Plotter. Another GCode sender for GRBL.
     This file is part of the GRBL-Plotter application.
    
-    Copyright (C) 2015-2025 Sven Hasemann contact: svenhb@web.de
+    Copyright (C) 2015-2026 Sven Hasemann contact: svenhb@web.de
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -107,6 +107,7 @@
  * 2025-04-04 l:441  f:ParseGlobals accept ',' in viewbox parameter #440
  * 2026-05-18 l:1086 f:ParseBasicElement remove all leading and trailing white-space characters		LaserGRBL: LINES MISSING FROM SVG FILE LOAD INTO LASERGRBL  #2763
  * 2026-07-21 l:780  f:CalcPenWidth limit width-number to 3 digits -> Format("{0:0.000}
+ * 2026-12-29 add logging 
 */
 
 /* SetHeaderMessages...
@@ -281,7 +282,6 @@ namespace GrblPlotter
 
         private static bool ConvertSVG(XElement svgCode, string filePath)
         {
-            //    Logger.Info(" convertSVG {0}", filePath);
             logFlags = (uint)Properties.Settings.Default.importLoggerSettings;
             logEnable = Properties.Settings.Default.guiExtendedLoggingEnabled && ((logFlags & (uint)LogEnables.Level1) > 0);
             logEnableCoord = Properties.Settings.Default.guiExtendedLoggingEnabled && ((logFlags & (uint)LogEnables.Detailed) > 0);
@@ -299,7 +299,6 @@ namespace GrblPlotter
             globalTextProp = new TextProperties();
             forceLayer = "";
 
-            //    Logger.Trace(" logEnable:{0} svgScaleApply:{1} svgMaxSize:{2} svgComments:{3} svgConvertToMM:{4} svgNodesOnly:{5} svgConvertCircleToDot:{6}", logEnable, svgScaleApply, svgMaxSize, svgComments, svgConvertToMM, svgNodesOnly, svgConvertCircleToDot);
             Logger.Info("▼▼▼▼  ConvertSVG Start : svgScaleApply: {0} svgMaxSize: {1} svgComments: {2} svgConvertToMM: {3} svgNodesOnly: {4} svgConvertCircleToDot: {5}", svgScaleApply, svgMaxSize, svgComments, svgConvertToMM, svgNodesOnly, svgConvertCircleToDot);
 
             Graphic.Init(Graphic.SourceType.SVG, filePath, backgroundWorker, backgroundEvent);
@@ -323,13 +322,12 @@ namespace GrblPlotter
                 }
                 else
                 {
-                    Logger.Info("    file not found {0}", file);
+                    Logger.Info("▼▲▼▲ ConvertSVG add from file - file not found {0}", file);
                 }
             }
 
             Logger.Info("▲▲▲▲  ConvertSVG Finish: shapeCounter: {0}   skipCounter: {1}", shapeCounter, skipCounter);
             svgCode.RemoveAll();
-            //		myPath.Dispose();
             return Graphic.CreateGCode();
         }
 
@@ -376,6 +374,7 @@ namespace GrblPlotter
             ParsePath(svgCode, 1);                       // 1st level paths
             if (svgCode != null)
             {
+                Logger.Debug("►►► -----------------------------");
                 ParseGroup(svgCode, 1);                      // parse groups (recursive)            
             }
 
@@ -395,7 +394,8 @@ namespace GrblPlotter
 
         private static void ParseGlobals(XElement svgCode)
         {   // One px unit is defined to be equal to one user unit. Thus, a length of "5px" is the same as a length of "5".
-            if (logEnable) Logger.Debug("parseGlobals");
+            //if (logEnable) 
+            Logger.Debug("►►► ParseGlobals");
             Matrix tmp = new Matrix(1, 0, 0, 1, 0, 0); // m11, m12, m21, m22, offsetx, offsety
             svgWidthPx = 0;
             svgHeightPx = 0;
@@ -419,7 +419,8 @@ namespace GrblPlotter
                 tmp.M11 = 1; tmp.M22 = -1;      // flip Y
                 tmp.OffsetY = vbHeight;
                 if (svgComments) Graphic.SetHeaderInfo(" SVG viewbox : " + viewbox);
-                if (logEnable) Logger.Trace(" SVG viewbox: {0:0.00} {1:0.00} {2:0.00} {3:0.00} source: '{4}'", vbOffX, vbOffY, vbWidth, vbHeight, viewbox);
+                //if (logEnable) 
+                Logger.Trace(" SVG viewbox: {0:0.00} {1:0.00} {2:0.00} {3:0.00} source: '{4}'", vbOffX, vbOffY, vbWidth, vbHeight, viewbox);
             }
 
             //       scale = 1;
@@ -440,10 +441,11 @@ namespace GrblPlotter
 
                 if (vbWidth > 0)
                     svgStrokeWidthScale = ConvertToPixel(tmpString, vbWidth) / factor_Mm2Px / vbWidth;
-                Logger.Trace("svgStrokeWidthScale {0} {1} {2} {3}", tmpString, vbWidth, factor_Mm2Px, vbWidth);
+                if (logEnable) Logger.Trace("svgStrokeWidthScale string:'{0}' width:{1:0.00} factor:{2:0.00}", tmpString, vbWidth, factor_Mm2Px);
 
                 if (svgComments) Graphic.SetHeaderInfo(" SVG width :" + svgCode.Attribute("width").Value);
-                if (logEnable) Logger.Trace(" SVG width : {0:0.00} source: '{1}'", svgWidthPx, svgCode.Attribute("width").Value);
+                //if (logEnable) 
+                Logger.Trace(" SVG width : {0:0.00} source: '{1}'", svgWidthPx, svgCode.Attribute("width").Value);
             }
             else
             {
@@ -468,7 +470,8 @@ namespace GrblPlotter
                 svgHeightPx = ConvertToPixel(tmpString, vbHeight);
 
                 if (svgComments) Graphic.SetHeaderInfo(" SVG height:" + svgCode.Attribute("height").Value);
-                if (logEnable) Logger.Trace(" SVG height: {0:0.00} source: '{1}'", svgHeightPx, svgCode.Attribute("height").Value);
+                //if (logEnable) 
+                Logger.Trace(" SVG height: {0:0.00} source: '{1}'", svgHeightPx, svgCode.Attribute("height").Value);
             }
             else
             {
@@ -576,6 +579,7 @@ namespace GrblPlotter
         private static void ParseGroup(XElement svgCode, int level)
         {
             //   if (logEnable) Logger.Debug("●●●● ParseGroup Level:{0} Elements:{1}", level, svgCode.Elements(nspace + "g").Count());
+            Logger.Debug("►►► ParseGroup \t\t\tLevel:{0}", level);
             foreach (XElement groupElement in svgCode.Elements(nspace + "g"))
             {
                 if (level == 1)
@@ -622,6 +626,7 @@ namespace GrblPlotter
 
         private static void ParseUse(XElement svgCode, int level)
         {
+            Logger.Debug("►►► ParseUse \t\t\tLevel:{0}", level);
             if (svgCode.Elements(nspace + "use").Count() == 0)
                 return;
             foreach (XElement useElement in svgCode.Elements(nspace + "use"))
@@ -705,6 +710,7 @@ namespace GrblPlotter
         private static string attributeFill = "";
         private static bool ParseAttributs(XElement element, bool isGroup = false)
         {
+            //Logger.Debug("►►► ParseAttributs ");
             if (isGroup) Graphic.SetDash(new double[0]);     // clear dash
 
             bool filterKeepColor = false;
@@ -784,7 +790,7 @@ namespace GrblPlotter
                 nr = ConvertToPixel(txt);   // = txt * 96
             }
             if (logEnable) Logger.Trace("CalcPenWidth txt:{0}   converted:{1}  scale:{2}  result:{3}", txt, nr, svgStrokeWidthScale, nr * svgStrokeWidthScale);
-            return string.Format("{0:0.000}",Math.Round(nr * svgStrokeWidthScale, 3)).Replace(',', '.');
+            return string.Format("{0:0.000}", Math.Round(nr * svgStrokeWidthScale, 3)).Replace(',', '.');
         }
 
         /// <summary>
@@ -794,6 +800,7 @@ namespace GrblPlotter
         /// 
         private static Matrix ParseTransform(XElement element, bool isGroup, int level)
         {
+            //Logger.Debug("►►► ParseTransform \t\tLevel:{0}", level);
             Matrix finalMatrix = new Matrix(1, 0, 0, 1, 0, 0); // m11, m12, m21, m22, offsetx, offsety
             if (element.Attribute("transform") != null)
             {
@@ -998,6 +1005,7 @@ namespace GrblPlotter
         {
             string[] forms = { "text", "rect", "circle", "ellipse", "line", "polyline", "polygon", "image" };
 
+            Logger.Debug("►►► ParseBasicElements \tLevel:{0}", level);
             if (logEnable)
             {
                 foreach (var pathElement in svgCode.Elements())
@@ -1347,10 +1355,11 @@ namespace GrblPlotter
 		private static string lastPathInformation = "";		// stringbuilder?
         private static void ParsePath(XElement svgCode, int level)
         {
-            if (logEnable) Logger.Debug("►►►► ParsePath Level:{0} Elements:{1}", level, svgCode.Elements(nspace + "path").Count());
+            //if (logEnable) 
+            Logger.Debug("►►► ParsePath \t\t\tLevel:{0} Elements:{1}", level, svgCode.Elements(nspace + "path").Count());
 
             int maxCount = svgCode.Elements(nspace + "path").Count();
-            int pathCount = 0;
+            int pathCnt = 1, pathCount = 0; ;
             foreach (var pathElement in svgCode.Elements(nspace + "path"))
             {
                 if (backgroundWorker != null)
@@ -1362,6 +1371,7 @@ namespace GrblPlotter
                         break;
                     }
                 }
+
                 if (pathElement != null)
                 {
                     offsetX = 0;
@@ -1388,9 +1398,7 @@ namespace GrblPlotter
 
                     string d = pathElement.Attribute("d").Value;
 
-                    string id = d.Replace("\n", "");
-                    if (id.Length > 20)
-                        id = id.Substring(0, 20);
+                    Logger.Trace(" ParsePath nr:{0,3}  length:{1,6}  id:'{2}'", pathCnt++, d.Length, attrId);
 
                     lastPathInformation = "";
                     oldMatrixElement = matrixElement;
@@ -1420,6 +1428,7 @@ namespace GrblPlotter
                         lastPathInformation += "  d=" + d.Substring(0, Math.Min(100, d.Length));
                         string separators = @"(?=[A-Za-z-[e]])";
                         var tokens = Regex.Split(d, separators).Where(t => !string.IsNullOrEmpty(t));
+                        //var tokens = GetTokens(d);
                         int objCount = 0;
                         foreach (string token in tokens)
                             objCount += ParsePathCommand(token);
@@ -1430,6 +1439,29 @@ namespace GrblPlotter
                 }
             }
             return;
+        }
+        public static List<string> GetTokens(string input)
+        {
+            var tokens = new List<string>();
+            int start = 0;
+
+            for (int i = 1; i < input.Length; i++)
+            {
+                char c = input[i];
+                // Check if ASCII letter (A-Z, a-z) and not 'e'
+                if (char.IsLetter(c) && c != 'e')
+                {
+                    tokens.Add(input.Substring(start, i - start));
+                    start = i;
+                }
+            }
+
+            if (start < input.Length)
+            {
+                tokens.Add(input.Substring(start));
+            }
+
+            return tokens;
         }
 
         private static bool startPath = true;
@@ -1447,8 +1479,8 @@ namespace GrblPlotter
         {
             if (String.IsNullOrEmpty(svgPath))      // LaserGRBL Issue #1969 
                 return 0;
-            var command = svgPath.Take(1).Single();	// System.IndexOutOfRangeException: Index was outside the bounds of the array.
-            logSource = "path " + svgPath;
+            var command = svgPath.Take(1).Single(); // System.IndexOutOfRangeException: Index was outside the bounds of the array.
+                                                    //       logSource = "path " + svgPath;
             char cmd = char.ToUpper(command);
             bool absolute = (cmd == command);
             string remainingargs = svgPath.Substring(1);
@@ -1461,7 +1493,7 @@ namespace GrblPlotter
             //	string argMatcher = @"((\-|)\d+(\.\d+|)((((E|e)(\-|\+|))|\.)\d+|)|((\-|)\.\d+))";
             //	var splitArgs = Regex.Matches(remainingargs, argMatcher);
 
-            double testNr;
+            //double testNr;
             for (int iArg = 0; iArg < splitArgs.Count(); iArg++)
             {
                 if (splitArgs[iArg].Count(f => (f == '.')) > 1)

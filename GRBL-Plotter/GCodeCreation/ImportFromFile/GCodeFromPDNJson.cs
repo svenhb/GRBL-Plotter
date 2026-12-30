@@ -251,7 +251,8 @@ namespace GrblPlotter
                             image = (Bitmap)System.Drawing.Image.FromStream(ms);
                             if (logSaveImages) image.Save(temOutput + "\\ConvertBitmapLayer_" + i.ToString() + ".png", System.Drawing.Imaging.ImageFormat.Png);
                         }
-                        int colorAmount = CountImageColors(image, 5);
+
+                        int colorAmount = CountImageColors(image, 5);   // minimum color amount = 5%
                         string colorHtml = "#000000";
                         if (colorsToUse.Count > 0)
                         {
@@ -307,7 +308,7 @@ namespace GrblPlotter
         }
         private static bool ConvertBitmap(Bitmap orig, string filename)
         {
-            int pixelArtSize = 320;
+            int pixelArtSize = 640;
             uint logFlags = (uint)Properties.Settings.Default.importLoggerSettings;
             logEnable = Properties.Settings.Default.guiExtendedLoggingEnabled && ((logFlags & (uint)LogEnables.Level1) > 0);
             bool usePoTrace = Properties.Settings.Default.importVectorizeAlgorithmPoTrace;
@@ -342,16 +343,13 @@ namespace GrblPlotter
             {
                 Logger.Info("▼▼▼▼  ConvertBitmap convert pixelFormat from {0}  to  Format24bppRgb", orig.PixelFormat);
                 backgroundWorker?.ReportProgress(0, new MyUserState { Value = 10, Content = string.Format("Convert from {0} to 24bpp", orig.PixelFormat) });
-                image = SetPixelFormat(orig, PixelFormat.Format24bppRgb);   // very slow
-                /*  using (Bitmap oldBmp = new Bitmap(orig))
-                    using (Bitmap newBmp = new Bitmap(oldBmp))
-                    image = newBmp.Clone(new Rectangle(0, 0, newBmp.Width, newBmp.Height), PixelFormat.Format24bppRgb);
-                */
+                image = SetPixelFormat(orig, PixelFormat.Format24bppRgb);
+                //    pixelArt = true;
             }
 
             /* get color-count for count > 5%, store in colorsToUse - most frequent first */
             bool colorMode = true;
-            double colorAmountLimitPercent = pixelArt ? 0.5 : 5;
+            double colorAmountLimitPercent = pixelArt ? 0 : 5;
             int colorAmount = CountImageColors(image, colorAmountLimitPercent);
             string colorHtml = "000000";
 
@@ -409,6 +407,7 @@ namespace GrblPlotter
                 else
                 {
                     Bitmap bmpBw8bpp = image;
+                    bool skipMaxAmount = true;
                     for (int i = 0; i < colorAmount; i++)
                     {
                         colorHtml = ColorTranslator.ToHtml(colorsToUse[i].Key);
@@ -419,6 +418,7 @@ namespace GrblPlotter
                         /* keep pixel-art */
                         if (!pixelArt)
                         {
+                            // https://www.aforgenet.com/framework/features/morphology_filters/
                             Opening op = new Opening();
                             op.ApplyInPlace(bmpBw8bpp);
 
@@ -439,10 +439,13 @@ namespace GrblPlotter
                                 break;
                             }
                         }
-                        if (usePoTrace)
-                        { DoPoTrace(bmpBw8bpp, true); }
-                        else
-                        { DoMyTrace(bmpBw8bpp, true); }
+                        if (!(skipMaxAmount && (i == 0)))
+                        {
+                            if (usePoTrace)
+                            { DoPoTrace(bmpBw8bpp, true); }
+                            else
+                            { DoMyTrace(bmpBw8bpp, true); }
+                        }
                     }
                     shapeCounter = colorAmount;
                     bmpBw8bpp.Dispose();
@@ -606,7 +609,7 @@ namespace GrblPlotter
             outlineList.Clear();
         }
 
-        private static int CountImageColors(Bitmap bmp, double colorAmountLimitPercent)
+        private static int CountImageColors0(Bitmap bmp, double colorAmountLimitPercent)
         {
             int psize = System.Drawing.Image.GetPixelFormatSize(bmp.PixelFormat) / 8;  // 4;
             Logger.Info("#### CountImageColors {0} x {1}  format:{2}    psize:{3}", bmp.Width, bmp.Height, bmp.PixelFormat, psize);
@@ -663,18 +666,47 @@ namespace GrblPlotter
                     }
                     else
                     {
-                        for (index = 0; index < pixelData.Length - psize; index += psize)
-                        {
-                            b = pixelData[index];
-                            g = pixelData[index + 1];
-                            r = pixelData[index + 2];
+                        // Korrekte Schleife AUSSCHLIESSLICH für 24bppRgb:
+                        int stride = dataAdjusted.Stride;
+                        int width = bmp.Width;
+                        int height = bmp.Height;
 
-                            pxColor = Color.FromArgb(r, g, b);
-                            if (!differentColor.ContainsKey(pxColor))
-                                differentColor.Add(pxColor, 1);
-                            else
-                                differentColor[pxColor]++;
+                        for (int y = 0; y < height; y++)
+                        {
+                            // Berechnet den exakten Start der aktuellen Zeile im Array
+                            int rowOffset = y * stride;
+
+                            for (int x = 0; x < width; x++)
+                            {
+                                // Berechnet den exakten Start des Pixels in dieser Zeile
+                                int pixelOffset = rowOffset + (x * 3);
+
+                                b = pixelData[pixelOffset];
+                                g = pixelData[pixelOffset + 1];
+                                r = pixelData[pixelOffset + 2];
+
+                                pxColor = Color.FromArgb(r, g, b);
+                                if (!differentColor.ContainsKey(pxColor))
+                                    differentColor.Add(pxColor, 1);
+                                else
+                                    differentColor[pxColor]++;
+                            }
+                            // Das Padding am Ende von rowOffset wird hier perfekt ignoriert,
+                            // da x nur bis 'width' läuft und nicht bis zum Ende des Strides.
                         }
+
+                        /*  for (index = 0; index < pixelData.Length - psize; index += psize)
+                         {
+                             b = pixelData[index];
+                             g = pixelData[index + 1];
+                             r = pixelData[index + 2];
+
+                             pxColor = Color.FromArgb(r, g, b);
+                             if (!differentColor.ContainsKey(pxColor))
+                                 differentColor.Add(pxColor, 1);
+                             else
+                                 differentColor[pxColor]++;
+                         }*/
                     }
                 }
             }
@@ -710,6 +742,130 @@ namespace GrblPlotter
             }
             return count;
         }
+
+        private static int CountImageColors(Bitmap bmp, double colorAmountLimitPercent)
+        {
+            int bitsPerPixel = System.Drawing.Image.GetPixelFormatSize(bmp.PixelFormat);
+            Logger.Info("#### CountImageColors {0} x {1}  format:{2}  bits:{3}", bmp.Width, bmp.Height, bmp.PixelFormat, bitsPerPixel);
+
+            differentColor.Clear();
+            colorsToUse.Clear();
+
+            Rectangle rect = new Rectangle(0, 0, bmp.Width, bmp.Height);
+            BitmapData dataAdjusted = bmp.LockBits(rect, ImageLockMode.ReadOnly, bmp.PixelFormat);
+
+            try
+            {
+                int stride = dataAdjusted.Stride;
+                int width = bmp.Width;
+                int height = bmp.Height;
+
+                long bsize = stride * height;
+                byte[] pixelData = new byte[bsize];
+                System.Runtime.InteropServices.Marshal.Copy(dataAdjusted.Scan0, pixelData, 0, pixelData.Length);
+
+                // FALL A: Indizierte Bilder (1bpp, 4bpp, 8bpp)
+                if ((bmp.PixelFormat & PixelFormat.Indexed) == PixelFormat.Indexed)
+                {
+                    Color[] palette = bmp.Palette.Entries;
+
+                    for (int y = 0; y < height; y++)
+                    {
+                        int rowOffset = y * stride;
+
+                        for (int x = 0; x < width; x++)
+                        {
+                            int paletteIndex = 0;
+
+                            if (bitsPerPixel == 8)
+                            {
+                                paletteIndex = pixelData[rowOffset + x];
+                            }
+                            else if (bitsPerPixel == 4)
+                            {
+                                byte rawByte = pixelData[rowOffset + (x / 2)];
+                                paletteIndex = (x % 2 == 0) ? (rawByte >> 4) & 0x0F : rawByte & 0x0F;
+                            }
+                            else if (bitsPerPixel == 1)
+                            {
+                                byte rawByte = pixelData[rowOffset + (x / 8)];
+                                paletteIndex = (rawByte >> (7 - (x % 8))) & 0x01;
+                            }
+
+                            Color pxColor = paletteIndex < palette.Length ? palette[paletteIndex] : Color.Black;
+
+                            if (!differentColor.ContainsKey(pxColor)) differentColor.Add(pxColor, 1);
+                            else differentColor[pxColor]++;
+                        }
+                    }
+                }
+                // FALL B: Standard RGB / ARGB Bilder (24bpp, 32bpp)
+                else
+                {
+                    int psize = bitsPerPixel / 8;
+
+                    for (int y = 0; y < height; y++)
+                    {
+                        int rowOffset = y * stride;
+
+                        for (int x = 0; x < width; x++)
+                        {
+                            int pixelOffset = rowOffset + (x * psize);
+                            byte b = pixelData[pixelOffset];
+                            byte g = pixelData[pixelOffset + 1];
+                            byte r = pixelData[pixelOffset + 2];
+
+                            // Alpha-Kanal prüfen falls vorhanden
+                            if (psize == 4)
+                            {
+                                byte a = pixelData[pixelOffset + 3];
+                                if (a <= 192) continue; // Überspringe transparente Pixel wie in deinem Originalcode
+                            }
+
+                            Color pxColor = Color.FromArgb(r, g, b);
+                            if (!differentColor.ContainsKey(pxColor)) differentColor.Add(pxColor, 1);
+                            else differentColor[pxColor]++;
+                        }
+                    }
+                }
+            }
+            catch (Exception err)
+            {
+                Logger.Error(err, "#### CountImageColors Fehler bei Format {0}", bmp.PixelFormat);
+                EventCollector.StoreException("CountImageColors: " + err.Message);
+            }
+            finally
+            {
+                bmp.UnlockBits(dataAdjusted);
+            }
+
+            // Auswertung (unverändert aus deinem Code, nur mit korrigierten Werten)
+            double percent;
+            colorsToUse = differentColor.ToList();
+            colorsToUse.Sort((pair1, pair2) => pair2.Value.CompareTo(pair1.Value));
+
+            int count = 0, i = 0;
+            string skey;
+            double stopListLimit = Math.Min(0.1, colorAmountLimitPercent);
+            foreach (KeyValuePair<Color, int> kvp in colorsToUse)
+            {
+                percent = (double)100 * kvp.Value / (bmp.Width * bmp.Height);
+                skey = ColorTranslator.ToHtml(kvp.Key);
+                Logger.Trace("#### CountImageColors Key = {0}, Value = {1,7}   percent:{2:0.00}%", skey, kvp.Value, percent);
+
+                if ((percent > colorAmountLimitPercent) || ((count == 0) && ((skey == "#FFFFFF") || (skey == "#000000"))))
+                    count++;
+
+                if (percent < stopListLimit)
+                {
+                    Logger.Trace("#### CountImageColors stop at {0} of {1}", i, colorsToUse.Count);
+                    break;
+                }
+                i++;
+            }
+            return count;
+        }
+
 
         //Apply dithering to an image (Convert to 8 bit)
         private static Bitmap SetTo8bpp(Bitmap input, Color useColor)
@@ -797,14 +953,23 @@ namespace GrblPlotter
         /* convert any image format to Format32bppArgb 
      https://stackoverflow.com/questions/2016406/converting-bitmap-pixelformats-in-c-sharp 
     */
-        private static Bitmap SetPixelFormat(Bitmap orig, System.Drawing.Imaging.PixelFormat pixelFormat)
+        private static Bitmap SetPixelFormat0(Bitmap orig, System.Drawing.Imaging.PixelFormat pixelFormat)
         {
             Bitmap clone = new Bitmap(orig.Width, orig.Height, pixelFormat);
             using (Graphics gr = Graphics.FromImage(clone))
             {
+                gr.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+                gr.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
+                gr.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
+                gr.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
                 gr.DrawImage(orig, new Rectangle(0, 0, clone.Width, clone.Height));
             }
             return clone;
+        }
+        private static Bitmap SetPixelFormat(Bitmap orig, System.Drawing.Imaging.PixelFormat pixelFormat)
+        {
+            Rectangle rect = new Rectangle(0, 0, orig.Width, orig.Height);
+            return orig.Clone(rect, pixelFormat);
         }
 
         [DataContract]
