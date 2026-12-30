@@ -64,6 +64,7 @@ namespace GrblPlotter
             ucDevicePlotter2.RaiseGuiControlEvent += OnRaiseGuiControlEvent;
             ucDeviceRouter.RaiseGuiControlEvent += OnRaiseGuiControlEvent;
             ucDeviceRouter2.RaiseCmdEvent += OnRaiseCmdEvent;
+            ucMoveToZero.RaiseGuiControlEvent += OnRaiseGuiControlEvent;
 
             ucToolList.RaiseGuiControlEvent += OnRaiseGuiControlEvent;
             ucToolList.RaiseCmdEvent += OnRaiseCmdEvent;

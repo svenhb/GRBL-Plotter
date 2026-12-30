@@ -162,21 +162,27 @@ namespace GrblPlotter
 
             if (_setup_form != null)
             {
+                _setup_form.NewVersionString = versionString;
                 _setup_form.NewCustomString = customString;
             }
 
             if (Properties.Settings.Default.machineLoadDefaults)
             {
+                Logger.Trace("ShowFormText machineLoadDefaults ver:{0}  custom:{1}", customString, versionString);
                 if (string.IsNullOrEmpty(customString))
                 {
                     if (versionString.Length > 0)
-                        Logger.Trace("⚠⚠⚠ ShowFormText - FAIL loading ini-file - custom string ($I) not set");
-                    return;
+                    {
+                        Logger.Trace("⚠⚠⚠ ShowFormText - FAIL loading ini-file - custom string ($I) not set, try version string.");
+                        customString = versionString;
+                    }
+                    else
+                        return;
                 }
 
                 if (lastCustomString == customString)
                 {
-                    //   _serial_form.AddToLog("* Machine defaults already loaded");
+                    _serial_form.AddToLog("* Machine defaults already loaded, skip reload.");
                     return;
                 }
                 string path = Datapath.Usecases + "\\" + customString + ".ini";
@@ -514,9 +520,7 @@ namespace GrblPlotter
         }
 
         string importOptions = "";
-        //	public enum ConversionType { SVG, DXF, HPGL, CSV, Drill }; 
 
-        //	private bool multiFileImportNotLastFile = false;
         private void LoadFiles(string[] fileList, int minIndex)
         {
             var prop = Properties.Settings.Default;
@@ -524,7 +528,6 @@ namespace GrblPlotter
 
             if (LoadProperties.ClearWorkSpace)
             { ClearWorkspace(); }
-
 
             Cursor.Current = Cursors.WaitCursor;
             pictureBox1.Cursor = Cursors.WaitCursor;
@@ -549,12 +552,11 @@ namespace GrblPlotter
 
                     Graphic2GCode.multiImportOffsetX = prop.importGraphicOffsetOriginX; // tmpOffsetX;
                     Graphic2GCode.multiImportOffsetY = prop.importGraphicOffsetOriginY; // tmpOffsetY;
+                    VisuGCode.xyzSize.CalcDimXY();
 
                     if (prop.multipleLoadByX && (VisuGCode.xyzSize.dimx != 0))
-                        //prop.importGraphicOffsetOriginX = (decimal)VisuGCode.xyzSize.maxx + (decimal)gap;
                         GuiVariables.offsetOriginX = VisuGCode.xyzSize.maxx + gap;
                     if (!prop.multipleLoadByX && (VisuGCode.xyzSize.dimy != 0))
-                        //prop.importGraphicOffsetOriginY = (decimal)VisuGCode.xyzSize.maxy + (decimal)gap;
                         GuiVariables.offsetOriginY = VisuGCode.xyzSize.maxy + gap;
 
                     prop.importGraphicOffsetOrigin = true;
@@ -568,6 +570,7 @@ namespace GrblPlotter
                     else
                     {
                         bool multiFileImportNotLastFile = true;
+                        Graphic.actualDimension.CalcDimXY();
                         for (int i = minIndex; i < fileList.Length; i++)
                         {
                             if (i >= fileList.Length - 1) multiFileImportNotLastFile = false;
@@ -584,25 +587,20 @@ namespace GrblPlotter
 
                             if (prop.multipleLoadByX)
                             {
-                                //graphicDimX = (Graphic.actualDimension.maxx - Graphic.actualDimension.minx);
                                 graphicDimX = Graphic.actualDimension.dimx;
 
                                 if (prop.multipleLoadLimitNo)
                                 {
                                     Logger.Info("LoadFiles dimx:{0:0.0}", graphicDimX);
                                     if (graphicDimX != 0)
-                                        //prop.importGraphicOffsetOriginX += (decimal)graphicDimX + gap;
                                         GuiVariables.offsetOriginX += graphicDimX + gap;
                                     else
-                                        //prop.importGraphicOffsetOriginX = (decimal)VisuGCode.xyzSize.maxx + gap;
                                         GuiVariables.offsetOriginX += VisuGCode.xyzSize.maxx + gap;
 
                                     if (countNo >= maxX)
                                     {
                                         countNo = 0;
-                                        //prop.importGraphicOffsetOriginX = tmpOffsetX;
                                         GuiVariables.offsetOriginX = tmpOffsetX;
-                                        //prop.importGraphicOffsetOriginY = (decimal)VisuGCode.xyzSize.maxy + gap;
                                         GuiVariables.offsetOriginY = VisuGCode.xyzSize.maxy + gap;
                                         Logger.Info("LoadFiles new line {0:0.0}  {1:0.0}", GuiVariables.offsetOriginX, GuiVariables.offsetOriginY);
                                     }
@@ -610,25 +608,20 @@ namespace GrblPlotter
                             }
                             else
                             {
-                                //graphicDimY = (Graphic.actualDimension.maxy - Graphic.actualDimension.miny);
                                 graphicDimY = Graphic.actualDimension.dimy;
 
                                 if (prop.multipleLoadLimitNo)
                                 {
                                     Logger.Info("LoadFiles dimy:{0:0.0}", graphicDimY);
                                     if (graphicDimY != 0)
-                                        //prop.importGraphicOffsetOriginY += (decimal)graphicDimY + gap;
                                         GuiVariables.offsetOriginX += graphicDimY + gap;
                                     else
-                                        //prop.importGraphicOffsetOriginY = (decimal)VisuGCode.xyzSize.maxy + gap;
                                         GuiVariables.offsetOriginY = VisuGCode.xyzSize.maxy + gap;
 
                                     if (countNo >= maxY)
                                     {
                                         countNo = 0;
-                                        //prop.importGraphicOffsetOriginY = tmpOffsetY;
                                         GuiVariables.offsetOriginY = tmpOffsetY;
-                                        //prop.importGraphicOffsetOriginX = (decimal)VisuGCode.xyzSize.maxx + gap;
                                         GuiVariables.offsetOriginX = VisuGCode.xyzSize.maxx + gap;
                                         Logger.Info("LoadFiles new line {0:0.0}  {1:0.0}", prop.importGraphicOffsetOriginX, prop.importGraphicOffsetOriginY);
                                     }
@@ -639,9 +632,7 @@ namespace GrblPlotter
 
                     prop.importShowUseCaseDialog = tmpUseCase;
                     prop.importGraphicOffsetOrigin = tmpOffset;
-                    //prop.importGraphicOffsetOriginX = tmpOffsetX;
                     GuiVariables.offsetOriginX = tmpOffsetX;
-                    //prop.importGraphicOffsetOriginY = tmpOffsetY;
                     GuiVariables.offsetOriginY = tmpOffsetY;
                 }
                 else
@@ -650,7 +641,6 @@ namespace GrblPlotter
                     LoadFile(fileList[minIndex]);
                 }
             }
-            //    Cursor.Current = Cursors.Default;
             pictureBox1.Cursor = Cursors.Cross;
         }
 
