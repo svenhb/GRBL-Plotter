@@ -18,6 +18,7 @@
 */
 /*
  * 2026-04-09 GUI rework for vers. 1.8.0.0
+ * 2026-12-30 l:608 / 625 WriteXML use 'using'
 */
 
 using GrblPlotter.Helper;
@@ -86,7 +87,7 @@ namespace GrblPlotter
                 return brighness1.CompareTo(brighness2);
         }
 
-        public void WriteXML(ref XmlWriter w)
+        public void WriteXML(XmlWriter w)
         {
             w.WriteStartElement("Tool");
             w.WriteAttributeString("Nr", ToolNr.ToString());
@@ -95,9 +96,9 @@ namespace GrblPlotter
             w.WriteAttributeString("Layer", GroupLayer);
             w.WriteAttributeString("Name", ToolName);
             w.WriteAttributeString("Gcode", Gcode.ToString());
-            Laser.WriteXML(ref w, "Laser");
-            Plotter.WriteXML(ref w, "Plotter");
-            Router.WriteXML(ref w, "Router");
+            Laser.WriteXML(w, "Laser");
+            Plotter.WriteXML(w, "Plotter");
+            Router.WriteXML(w, "Router");
             w.WriteEndElement();
         }
     }
@@ -607,23 +608,27 @@ namespace GrblPlotter
             Logger.Info("ToolList WriteXML  {0}  Tools:{1}", FileName, toolListArray.Count);
             XmlWriterSettings set = new XmlWriterSettings
             { Indent = true };
-            XmlWriter w = XmlWriter.Create(FileName, set);
-            w.WriteStartDocument();
-            w.WriteStartElement("ToolList");
-            w.WriteAttributeString("Device", MyControl.GetSelectedDeviceName());
-            w.WriteAttributeString("Amount", toolListArray.Count.ToString());
-
-            if (toolListArray.Count > 0)
+            //XmlWriter w = XmlWriter.Create(FileName, set);
+            using (XmlWriter w = XmlWriter.Create(FileName, set))
             {
-                foreach (ToolProperty tP in toolListArray)
+                w.WriteStartDocument();
+                w.WriteStartElement("ToolList");
+                w.WriteAttributeString("Device", MyControl.GetSelectedDeviceName());
+                w.WriteAttributeString("Amount", toolListArray.Count.ToString());
+                w.WriteAttributeString("Date", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+
+                if (toolListArray.Count > 0)
                 {
-                    tP.WriteXML(ref w);
+                    foreach (ToolProperty tP in toolListArray)
+                    {
+                        tP.WriteXML(w);
+                    }
                 }
+                w.WriteEndElement();
+                w.Flush();
+                w.Close();
+                w.Dispose();
             }
-            w.WriteEndElement();
-            w.Flush();
-            w.Close();
-            w.Dispose();
         }
     }
 
@@ -662,14 +667,14 @@ namespace GrblPlotter
             other.Fill = Fill.Copy();
             return other;
         }
-        public string Settings(int choice=0)
-        {         
-			if (choice==0)
-				return string.Format("FeedXY:{0}  MinS:{1}  MaxS:{2} | UseSorZ:{3}  FeedZ:{4}  MinZ:{5}  MaxZ:{6} | Air:{7}  M3/4:{8}  Passes:{9} | FillEnable:{10}", FeedXY, SaveS, FinalS, UseSorZ, FeedZ, SaveZ, FinalZ, UseAir, UseM3, Passes, Fill.Enable);
-			else
-				return string.Format("FeedXY:{0}  FeedZ:{1}  MinZ:{2}  MaxZ:{3} |  MinS:{4}  MaxS:{5}", FeedXY, FeedZ, SaveZ, FinalZ, SaveS, FinalS);
+        public string Settings(int choice = 0)
+        {
+            if (choice == 0)
+                return string.Format("FeedXY:{0}  MinS:{1}  MaxS:{2} | UseSorZ:{3}  FeedZ:{4}  MinZ:{5}  MaxZ:{6} | Air:{7}  M3/4:{8}  Passes:{9} | FillEnable:{10}", FeedXY, SaveS, FinalS, UseSorZ, FeedZ, SaveZ, FinalZ, UseAir, UseM3, Passes, Fill.Enable);
+            else
+                return string.Format("FeedXY:{0}  FeedZ:{1}  MinZ:{2}  MaxZ:{3} |  MinS:{4}  MaxS:{5}", FeedXY, FeedZ, SaveZ, FinalZ, SaveS, FinalS);
         }
-        public void WriteXML(ref XmlWriter w, string tag)
+        public void WriteXML(XmlWriter w, string tag)
         {
             w.WriteStartElement(tag);
             w.WriteAttributeString("Diameter", Diameter.ToString().Replace(',', '.'));
@@ -685,7 +690,7 @@ namespace GrblPlotter
             w.WriteAttributeString("UseS", UseSorZ.ToString());
             w.WriteAttributeString("Passes", Passes.ToString().Replace(',', '.'));
 
-            Fill.WriteXML(ref w);
+            Fill.WriteXML(w);
 
             w.WriteEndElement();
         }
@@ -772,7 +777,7 @@ namespace GrblPlotter
                 list.Add(new ControlDefaults(Localization.GetString("optionFillInsetDistance"), "InsetDistance", new decimal[] { 0.0m, 10m, 0.1m, 2m }));
                 list.Add(new ControlDefaults(Localization.GetString("optionFillDeletePath"), "DeletePath"));              //  min, max, inc
             }
-            public void WriteXML(ref XmlWriter w)
+            public void WriteXML(XmlWriter w)
             {
                 w.WriteStartElement("HatchFill");
                 w.WriteAttributeString("Enable", Enable.ToString());

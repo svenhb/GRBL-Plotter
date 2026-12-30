@@ -19,9 +19,9 @@
 /*
  * 2026-04-09 GUI rework for vers. 1.8.0.0
  * 2026-06-04 l:166 f:SetDimensionArc  implement function
-*/
+ * 2026-12-30 l:88/93 remove  System.Diagnostics.StackTrace s = new System.Diagnostics.StackTrace(System.Threading.Thread.CurrentThread, true);
+ */
 
-using NLog;
 using System;
 
 namespace GrblPlotter.Helper
@@ -37,7 +37,7 @@ namespace GrblPlotter.Helper
         public double dimx, dimy, dimz;
 
         // Trace, Debug, Info, Warn, Error, Fatal
-    //    private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+        // private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
 
         public Dimensions(Dimensions old)
         {
@@ -60,6 +60,7 @@ namespace GrblPlotter.Helper
 
         public void AddDimensionXY(Dimensions tmp)
         {
+            tmp.CalcDimXY();
             SetDimensionXY(tmp.minx, tmp.miny);
             SetDimensionXY(tmp.maxx, tmp.maxy);
         }
@@ -77,6 +78,25 @@ namespace GrblPlotter.Helper
             if (x != null) { SetDimensionX((double)x); }
             if (y != null) { SetDimensionY((double)y); }
         }
+        public void SetDimensionXY(double x, double y)
+        {
+            SetDimensionX(x);
+            SetDimensionY(y);
+        }
+        public void SetDimXY(double x, double y)
+        {
+            minx = Math.Min(minx, x);
+            maxx = Math.Max(maxx, x);
+            miny = Math.Min(miny, y);
+            maxy = Math.Max(maxy, y);
+        }
+        public void CalcDimXY()
+        {
+            dimx = maxx - minx;
+            cenx = (maxx + minx) / 2;
+            dimy = maxy - miny;
+            ceny = (maxy + miny) / 2;
+        }
         public void SetDimensionX(double value)
         {
             if ((value == Double.MaxValue) || (value == Double.MinValue))
@@ -85,7 +105,6 @@ namespace GrblPlotter.Helper
             maxx = Math.Max(maxx, value);
             dimx = maxx - minx;
             cenx = (maxx + minx) / 2;
-            System.Diagnostics.StackTrace s = new System.Diagnostics.StackTrace(System.Threading.Thread.CurrentThread, true);
         }
         public void SetDimensionY(double value)
         {
@@ -174,8 +193,8 @@ namespace GrblPlotter.Helper
             double endDeg = arcMove.angleEnd / Math.PI * 180;
             double diffDeg = arcMove.angleDiff / Math.PI * 180;
 
-        //    Logger.Trace("Arc  start {0,7:0.00} {1,7:0.00}  end {2,7:0.00} {3,7:0.00}  ij {4,7:0.00} {5,7:0.00}", pStart.X, pStart.Y, pEnd.X, pEnd.Y, centerIJ.X, centerIJ.Y);
-        //    Logger.Trace("Arc  start:{0,7:0.00} end:{1,7:0.00} delta:{2,7:0.00} ", startDeg, endDeg, diffDeg);
+            //    Logger.Trace("Arc  start {0,7:0.00} {1,7:0.00}  end {2,7:0.00} {3,7:0.00}  ij {4,7:0.00} {5,7:0.00}", pStart.X, pStart.Y, pEnd.X, pEnd.Y, centerIJ.X, centerIJ.Y);
+            //    Logger.Trace("Arc  start:{0,7:0.00} end:{1,7:0.00} delta:{2,7:0.00} ", startDeg, endDeg, diffDeg);
 
             SetDimensionCircle(arcMove.center.X, arcMove.center.Y, arcMove.radius, startDeg, diffDeg);
         }

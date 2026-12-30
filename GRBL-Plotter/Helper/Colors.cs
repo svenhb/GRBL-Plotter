@@ -19,6 +19,7 @@
 /*
  * 2026-04-09 GUI rework for vers. 1.8.0.0
  * 2026-08-10 l:274 f:LoadColorPalette extract pen diameter
+ * 2026-12-25 l:228 if (txt.Length > 6) change to '8'
 */
 
 using NLog;
@@ -224,7 +225,7 @@ namespace GrblPlotter.Helper
             else
             {
                 tmp.Name = "not set";
-                if (txt.Length > 6)
+                if (txt.Length > 8)     // 1.8.1.2 '6'
                     txt = txt.Substring(2, 6);
                 try
                 {
