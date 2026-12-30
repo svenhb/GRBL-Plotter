@@ -1,6 +1,13 @@
 ## History
 Needs to be read from the bottom up ;-)  
 
+### [2026-08 Version 1.8.1.x](https://github.com/svenhb/GRBL-Plotter/releases/tag/v.1.8.1.0)
+- Improved setup for the automatic pen changer 
+ Check video: https://youtu.be/9iofjVE7zfY
+  - Setup of tool changer with physical tool positions
+  - Tool list doesn't contain tool positions anymore
+  - Improved direct image-import
+
 ### [2026-06 Version 1.8.0.x](https://github.com/svenhb/GRBL-Plotter/releases/tag/v.1.8.0.2)
 - Process automation: bulk text generation from a spreadsheet (one job per data row)
   - Load `.xlsx` spreadsheets as the data source (in addition to CSV / TXT)
