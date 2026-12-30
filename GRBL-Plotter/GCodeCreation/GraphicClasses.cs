@@ -36,6 +36,7 @@
  * 2026-06-04 l:818 f:AddArc adapt call to Dimension.SetDimensionArc
  * 2026-07-21 l:140 add OptionRepeatCodeNumber
  * 2026-08-16 l:97 f:SortOption add ByToolList
+ * 2026-12-30 replace some SetDimensionXY by SetDimXY
 */
 
 using GrblPlotter.Helper;
@@ -730,13 +731,13 @@ namespace GrblPlotter
             public ItemDot(double dz, double dy)
             {
                 Start = End = new Point(dz, dy); useZ = false;
-                Dimension.SetDimensionXY(dz, dy);
+                Dimension.SetDimXY(dz, dy);
             }
             public ItemDot(double dx, double dy, double dz)
             {
                 Start = End = new Point(dx, dy);
                 optionalZ = dz; useZ = true;
-                Dimension.SetDimensionXY(dx, dy);
+                Dimension.SetDimXY(dx, dy);
             }
         }
 
@@ -772,7 +773,7 @@ namespace GrblPlotter
                 Path = new List<GCodeMotion>();
                 Dimension = new Dimensions();
                 GCodeMotion motion = new GCodeLine(tmp);
-                Dimension.SetDimensionXY(tmp.X, tmp.Y);
+                Dimension.SetDimXY(tmp.X, tmp.Y);
                 Path.Add(motion);
                 Start = End = tmp;
             }
@@ -784,7 +785,7 @@ namespace GrblPlotter
                 Path = new List<GCodeMotion>();
                 Dimension = new Dimensions();
                 GCodeMotion motion = new GCodeLine(tmp, dz);
-                Dimension.SetDimensionXY(tmp.X, tmp.Y);
+                Dimension.SetDimXY(tmp.X, tmp.Y);
                 Path.Add(motion);
                 Start = End = tmp;
             }
@@ -820,7 +821,7 @@ namespace GrblPlotter
             public void Add(Point tmp, double dz, double ang)
             {
                 GCodeMotion motion = new GCodeLine(tmp, dz, ang);
-                Dimension.SetDimensionXY(tmp.X, tmp.Y);
+                Dimension.SetDimXY(tmp.X, tmp.Y);
                 Path.Add(motion);
                 PathLength += PointDistance(End, tmp);    // distance from last to current point
                 End = tmp;
@@ -890,7 +891,7 @@ namespace GrblPlotter
                             y = arcMove.center.Y + radius * Math.Sin(angle);
                             motion = new GCodeLine(new Point(x, y), dz);
                             Path.Add(motion);
-                            Dimension.SetDimensionXY(x, y);
+                            Dimension.SetDimXY(x, y);
                         }
                     }
                     else    // else go clock wise
@@ -905,9 +906,10 @@ namespace GrblPlotter
                             y = arcMove.center.Y + radius * Math.Sin(angle);
                             motion = new GCodeLine(new Point(x, y), dz);
                             Path.Add(motion);
-                            Dimension.SetDimensionXY(x, y);
+                            Dimension.SetDimXY(x, y);
                         }
                     }
+                    Dimension.CalcDimXY();
                     motion = new GCodeLine(new Point(tmp.X, tmp.Y), dz);
                     Path.Add(motion);
                 }

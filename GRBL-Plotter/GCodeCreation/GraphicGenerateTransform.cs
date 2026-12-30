@@ -85,6 +85,7 @@ namespace GrblPlotter
 
         private static void ReCalcDimension(List<PathObject> graphicToReCalc)
         {
+            actualDimension.CalcDimXY();
           //  if (logEnable) 
                 Logger.Trace("ReCalcDimension  before  dimx:{0:0.00}  dimy:{1:0.00}", actualDimension.dimx, actualDimension.dimy);
             actualDimension.ResetDimension();
@@ -312,6 +313,7 @@ namespace GrblPlotter
 
         private static void RemoveShortMoves(List<PathObject> graphicToImprove, double minDistance)
         {
+            Logger.Trace("...RemoveShortMoves start");
             bool backward = !Properties.Settings.Default.importDepthFromWidth;
             List<int> indexToRemove = new List<int>();
 
@@ -384,9 +386,10 @@ namespace GrblPlotter
                 }
             }
             if (logEnable) Logger.Trace("...RemoveShortMoves backward:{0}  Removed:{1} ------------------------------------", backward, countAll); ;
+            Logger.Trace("...RemoveShortMoves end");
         }
         #endregion
 
 
-	}
+    }
 }

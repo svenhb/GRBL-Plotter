@@ -43,6 +43,7 @@
  * 2026-05-12 split functions to GraphicGenerateClipAndTile.cs; GraphicGenerateTransform.cs
  * 2026-07-21 l:255 f:GroupAllGraphics change toolName from 'ByColor' to 'Color'
 			  l:468 f:RepeatPaths  improove readout of repetitions
+ * 2026-12-29 l:1578 improove loop
 */
 
 using burningmime.curves;
@@ -50,7 +51,6 @@ using GrblPlotter.Helper;
 using GrblPlotter.UserControls;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows;
@@ -96,8 +96,8 @@ namespace GrblPlotter
         private static void CreateGraphicsPath(List<PathObject> graphicToDraw, GraphicsPath path)
         {
             if (logEnable) Logger.Trace("...createGraphicsPath of original graphic (background)");
-            stopwatch = new Stopwatch();
-            stopwatch.Start();
+            //    stopwatch = new Stopwatch();
+            //    stopwatch.Start();
             int itemcount = 0;
             int maxcount = completeGraphic.Count;
 
@@ -347,6 +347,7 @@ namespace GrblPlotter
                 }
             }
 
+            Logger.Trace("....GroupAllGraphics  end");
 
             if (log)
             {
@@ -1140,17 +1141,22 @@ namespace GrblPlotter
         {
             if (graphicToSort == null)
             {
-                Logger.Error(".....SortByDimension() graphicToSort=null");
+                Logger.Error("⚠...SortByDimension() graphicToSort=null");
+                return;
+            }
+            if (graphicToSort.Count <= 2)
+            {
+                Logger.Info("⚠...SortByDimension() nothing to sort - count:{0}", graphicToSort.Count);
+                return;
+            }
+            if (graphicToSort.Count > maxObjectCountBeforeReducingXML)
+            {
+                Logger.Info("⚠...SortByDimension() high amount of Figure objects, no sort - count:{0}, max:{1}", graphicToSort.Count, maxObjectCountBeforeReducingXML);
                 return;
             }
             //logSortMerge = true;
-            if (logSortMerge) Logger.Trace(".....SortByDimension() count:{0}", graphicToSort.Count);
-
-            if (graphicToSort.Count <= 2)
-            {
-                Logger.Info(".....SortByDimension() nothing to sort - count:{0}", graphicToSort.Count);
-                return;
-            }
+            //if (logSortMerge) 
+            Logger.Trace(".....SortByDimension() count:{0}", graphicToSort.Count);
 
             List<PathProp> SizesChar = new List<PathProp>();
             List<PathProp> SizesLines = new List<PathProp>();
@@ -1275,6 +1281,7 @@ namespace GrblPlotter
             SizesChar.Clear();
             SizesLines.Clear();
             SizesClosed.Clear();
+            Logger.Trace(".....SortByDimension() end");
         }
 
         private static List<PathObject> SortByDistance(List<PathObject> graphicToSort, List<PathObject> tmp, List<PathProp> order, int start, int end, ref Point origin)
@@ -1306,10 +1313,10 @@ namespace GrblPlotter
 
         private static Point SortByDistance(List<PathObject> graphicToSort, Point actualPos, bool closedPathRotate, bool largestLast, bool preventReversal)
         {
-            if (logEnable)
-                Logger.Trace(".....SortByDistance() count:{0}  start X:{1:0.00} y:{2:0.00}  rotate:{3}  largestlast:{4}  preventReverse:{5}", graphicToSort.Count, actualPos.X, actualPos.Y, closedPathRotate, largestLast, preventReversal);
-            stopwatch = new Stopwatch();
-            stopwatch.Start();
+            //if (logEnable)
+            Logger.Trace(".....SortByDistance() count:{0}  start X:{1:0.00} y:{2:0.00}  rotate:{3}  largestlast:{4}  preventReverse:{5}", graphicToSort.Count, actualPos.X, actualPos.Y, closedPathRotate, largestLast, preventReversal);
+            //   stopwatch = new Stopwatch();
+            //   stopwatch.Start();
 
             List<PathObject> sortedGraphic = new List<PathObject>();
 
@@ -1458,7 +1465,8 @@ namespace GrblPlotter
                     graphicToSort.RemoveAt(iLargest[i]);
             }
 
-            if (logEnable) Logger.Trace(".....SortByDistance()  finish  last pos: X:{0:0.00} y:{1:0.00}", actualPos.X, actualPos.Y);
+            //if (logEnable) 
+            Logger.Trace(".....SortByDistance()  finish  last pos: X:{0:0.00} y:{1:0.00}", actualPos.X, actualPos.Y);
             return actualPos;
         }
         private static double PointDistanceSquared(Point a, Point b)    // avoid square-root, to save time
@@ -1544,9 +1552,16 @@ namespace GrblPlotter
 
         private static void MergeFigures(List<PathObject> graphicToMerge, bool log = false)
         {
+            if (graphicToMerge.Count > maxObjectCountBeforeReducingXML)
+            {
+                Logger.Info("⚠...MergeFigures() high amount of Figure objects, no sort - count:{0}, max:{1}", graphicToMerge.Count, maxObjectCountBeforeReducingXML);
+                return;
+            }
+
+            Logger.Trace("...MergeFigures start {0}", graphicToMerge.Count);
             if (log || logEnable) Logger.Trace("...MergeFigures before:{0}    ------------------------------------", graphicToMerge.Count);
-            stopwatch = new Stopwatch();
-            stopwatch.Start();
+            //   stopwatch = new Stopwatch();
+            //   stopwatch.Start();
 
             int i, k;
             int maxElements = graphicToMerge.Count;
@@ -1574,7 +1589,8 @@ namespace GrblPlotter
                         }
                     }
 
-                    for (k = 0; k < graphicToMerge.Count; k++)
+                    //for (k = 0; k < graphicToMerge.Count; k++)
+                    for (k = 0; k < i; k++)
                     {
                         if ((k == i) || (i >= graphicToMerge.Count))
                             continue;
@@ -1638,6 +1654,7 @@ namespace GrblPlotter
             }
             if (logDetailed) ListGraphicObjects(graphicToMerge, true);
             if (log || logEnable) Logger.Trace("...MergeFigures after :{0}    ------------------------------------", graphicToMerge.Count);
+            Logger.Trace("...MergeFigures end   {0}", graphicToMerge.Count);
         }
         private static bool IsEqual(System.Windows.Point a, System.Windows.Point b, double ePrecision)
         { return ((Math.Abs(a.X - b.X) < ePrecision) && (Math.Abs(a.Y - b.Y) < ePrecision)); }

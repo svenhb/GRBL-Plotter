@@ -64,6 +64,7 @@
  * 2026-06-04 l:553, l:573 correct dimension tracking for circle and arc
  * 2026-07-21 l:1133 use OptionRepeatCodeNumber
  * 2026-07-24 l:1266 set maxObjectCountBeforeReducingXML=0 If import is from image, the max amount of figures = amount of different colors = ca. 20 (minimum appearance of one color = 5%)
+ * 2026-12-30 replace SetDimensionXY by SetDimXY
 */
 
 using GrblPlotter.Helper;
@@ -373,7 +374,7 @@ namespace GrblPlotter
                 if (logCoordinates) Logger.Trace("► StartPath-NEW Id:{0} at X:{1:0.00} Y:{2:0.00} Z:{3:0.00} {4}  start.X:{5:0.00} start.Y:{6:0.00}", objectCount, xy.X, xy.Y, useZ, actualPath.Info.List(), actualPath.Start.X, actualPath.Start.Y);
             }
 
-            actualPath.Dimension.SetDimensionXY(xy.X, xy.Y);
+            actualPath.Dimension.SetDimXY(xy.X, xy.Y);
             lastPoint = xy;
             setNewId = false;
             lastOption = CreationOption.none;
@@ -391,6 +392,7 @@ namespace GrblPlotter
                 if (logEnable && (countWarnDimNotSet++ < 10)) { Logger.Trace("⚠ StopPath dimension not set - skip1"); }
                 return;
             }
+            actualPath.Dimension.CalcDimXY();
 
             if (continuePath && (completeGraphic.Count > 0))
             { completeGraphic[completeGraphic.Count - 1] = actualPath; }
@@ -456,7 +458,7 @@ namespace GrblPlotter
                     actualPath.Add(xy, z, 0);
                 }
                 if (logCoordinates) Logger.Trace("● AddLine to X:{0:0.00} Y:{1:0.00}  Z:{2:0.00} new dist {3:0.00}   start.X:{4:0.00}  start.Y:{5:0.00}", xy.X, xy.Y, z, actualPath.PathLength, actualPath.Start.X, actualPath.Start.Y);
-                actualDimension.SetDimensionXY(xy.X, xy.Y);
+                actualDimension.SetDimXY(xy.X, xy.Y);
                 lastPoint = xy;
             }
             lastPointIsStart = false;
@@ -536,7 +538,7 @@ namespace GrblPlotter
 
                 completeGraphic.Add(dot);
                 lastPoint = new Point(dx, dy);
-                actualDimension.SetDimensionXY(dx, dy);
+                actualDimension.SetDimXY(dx, dy);
                 if (logCoordinates) Logger.Trace("● AddDot at X:{0:0.00} Y:{1:0.00}", dx, dy);
                 actualPath = new ItemPath();                    // reset path
             }
@@ -555,7 +557,7 @@ namespace GrblPlotter
                 dot.Info.CopyData(actualPathInfo);
                 completeGraphic.Add(dot);
                 lastPoint = new Point(dx, dy);
-                actualDimension.SetDimensionXY(dx, dy);
+                actualDimension.SetDimXY(dx, dy);
                 if (logCoordinates) Logger.Trace("  AddDot at X:{0:0.00} Y:{1:0.00} Z:{2:0.00} ", dx, dy, dZ);
                 actualPath = new ItemPath();                    // reset path
                 graphicInformation.SetDotZ(dZ);
@@ -919,6 +921,7 @@ namespace GrblPlotter
                 SetHeaderInfo(string.Format(" Option: Add frame distance:{0:0.00}  with radius:{1}", Properties.Settings.Default.importGraphicAddFrameDistance, Properties.Settings.Default.importGraphicAddFrameApplyRadius));
             } // distance from graphics dimension, corner radius
 
+            actualDimension.CalcDimXY();
             pathAddOnDimx = actualDimension.dimx;
             pathAddOnDimy = actualDimension.dimy;
 
@@ -953,6 +956,7 @@ namespace GrblPlotter
             if (actualPath.Path.Count > 1)
                 StopPath("in CreateCode");  // save previous path
 
+            actualDimension.CalcDimXY();
             Logger.Info("▼▼▼▼  Graphic - CreateGCode count:{0}  dimX:{1:0.0}  dimY:{2:0.0}", completeGraphic.Count, actualDimension.dimx, actualDimension.dimy);
 
             if (graphicInformation.ImportOutputRelative)
@@ -1132,7 +1136,7 @@ namespace GrblPlotter
                 backgroundWorker?.ReportProgress(0, new MyUserState { Value = (actOpt++ * 100 / maxOpt), Content = "Repeat paths(" + countGeometry.ToString() + " elements)..." });
                 Logger.Info("{0} Repeate paths, count: {1}", loggerTag, Properties.Settings.Default.importRepeatCnt);
                 RepeatPaths(completeGraphic, graphicInformation.OptionRepeatCodeNumber, graphicInformation.OptionRepeatCodeZEnable, graphicInformation.OptionRepeatCodeZValue);
-            //    RepeatPaths(completeGraphic, (int)Properties.Settings.Default.importRepeatCnt, graphicInformation.OptionRepeatCodeZEnable, graphicInformation.OptionRepeatCodeZValue);
+                //    RepeatPaths(completeGraphic, (int)Properties.Settings.Default.importRepeatCnt, graphicInformation.OptionRepeatCodeZEnable, graphicInformation.OptionRepeatCodeZValue);
                 SetHeaderInfo(string.Format(" Option: Repeat paths/code count:{0} ", Properties.Settings.Default.importRepeatCnt));
             }
 
@@ -1260,10 +1264,10 @@ namespace GrblPlotter
             VisuGCode.xyzSize.AddDimensionXY(Graphic.actualDimension);
             SetHeaderInfo(string.Format(" Dimension XY: {0:0.0} {1:0.0} ", Graphic.actualDimension.dimx, Graphic.actualDimension.dimy));
 
-			
-			/* If import is from image, the max amount of figures = amount of different colors = ca. 20 (minimum appearance of one color = 5%) */
-			if (graphicInformation.SourceType == SourceType.Image)
-			{	maxObjectCountBeforeReducingXML = 0;}
+
+            /* If import is from image, the max amount of figures = amount of different colors = ca. 20 (minimum appearance of one color = 5%) */
+            if (graphicInformation.SourceType == SourceType.Image)
+            { maxObjectCountBeforeReducingXML = 0; }
 
             if ((maxObjectCountBeforeReducingXML > 0) && (completeGraphic.Count > maxObjectCountBeforeReducingXML))
             {
@@ -1322,6 +1326,7 @@ namespace GrblPlotter
         internal static Point GetStartPos(int sort)
         {
             //    int sort = Properties.Settings.Default.importGraphicSortDistanceStart;
+            actualDimension.CalcDimXY();
             Point start;
             if (sort == 1) { start = new Point(actualDimension.maxx, actualDimension.maxy); }
             else if (sort == 2) { start = new Point(actualDimension.maxx, actualDimension.miny); }
